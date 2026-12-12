@@ -1,5 +1,7 @@
 # Fieldglass
 
+![](https://komarev.com/ghpvc/?username=Ablation-Tool&color=grey)
+
 **Phone-to-telemetry & specimen field instrument** - turn any real-world phone video or botanical drawing into crisp 4K focus-selected plates, perspective-deskewed archival prints, scalable vector SVGs, 2x4 Unicode Braille specimens, real-time **Kloster $A_{\tau}(p_t)$** telemetry videos, **Causal Chiasm** filtration tomography, and a zero-cloud USB showcase.
 
 > **Live Interactive Showcase (GitHub Pages):** **[https://nicholas-michael-kloster.github.io/fieldglass/](https://nicholas-michael-kloster.github.io/fieldglass/)**
