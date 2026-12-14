@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fieldglass Specimen #2 — Field Notebook, Birds on a Wire & Blanche Ames's Fig. 57 Stelis leucopogon.
+"""Fieldglass Specimen #2 - Field Notebook, Birds on a Wire & Blanche Ames's Fig. 57 Stelis leucopogon.
 
 Processes `/home/cowboy/Screencasts/Screencast From 2026-11-25 12-59-30.mp4` (13.09 min):
   1. Extracts 6 sharpest clean camera-viewport frames (zero UI chrome overlap on hero art)
@@ -589,7 +589,7 @@ def run_chiasm_and_timelapse() -> dict[str, Any]:
 
 if __name__ == "__main__":
     plates = extract_clean_plates()
-    # Hero 1: Fig. 57 Stelis leucopogon (Blanche Ames, p. 177) — isolate pure orchid drawing (below paragraph text, above caption)
+    # Hero 1: Fig. 57 Stelis leucopogon (Blanche Ames, p. 177) - isolate pure orchid drawing (below paragraph text, above caption)
     make_hero_specimen_assets(
         plates["04_fig57_stelis_leucopogon"],
         "fig57_stelis_leucopogon",
@@ -606,7 +606,7 @@ if __name__ == "__main__":
     make_hero_specimen_assets(
         plates["01_birds_on_a_wire"],
         "nick_birds_on_a_wire",
-        title="BIRDS ON A WIRE — ORIGINAL FIELD NOTEBOOK SKETCH",
+        title="BIRDS ON A WIRE - ORIGINAL FIELD NOTEBOOK SKETCH",
         subtitle="\"Birds on a wire with nothin to do / So I tell em 'I'll scribble bout you!'\" · Nicholas Kloster",
         art_box_frac=(0.16, 0.05, 0.86, 0.90),
         paper_cutoff=0.905,

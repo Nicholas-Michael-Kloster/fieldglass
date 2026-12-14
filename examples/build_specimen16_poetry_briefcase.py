@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Fieldglass Specimen #16 — The Poetry Briefcase: 25 Notebooks & ~10,000 Poems for Zoe.
+"""Build Fieldglass Specimen #16 - The Poetry Briefcase: 25 Notebooks & ~10,000 Poems for Zoe.
 
 Source:
   - /tmp/zoe_s16/zoe_vid_1795731309153.mp4
@@ -8,7 +8,7 @@ Source:
 Nick counts out 20 physical poetry notebooks and 5 manuscript folios (including his
 Spring 2011 high-school literary magazine "OUT OF HAND" and a hand-drawn Scarab Beetle
 calligram cover) across the living-room rug, then opens a vintage Smith-Corona typewriter
-briefcase packed with ~10,000 poems written from age 15 until joining the Army at 21 —
+briefcase packed with ~10,000 poems written from age 15 until joining the Army at 21 -
 closing with: "So then I just have to give Zoe all of these. And then... she will be as
 cool as me. Or cooler."
 
@@ -16,7 +16,7 @@ Generates:
   - 6 curated GPS-scrubbed upright plates + 3x2 contact sheet
   - 2 archival Vector SVGs + 72-col 2x4 Unicode Braille:
       1) Hand-drawn Scarab Beetle Calligram ("Endless Poems" · Nicholas Kloster)
-      2) Signed Holograph Autograph ("poem will last forever." — Nicholas Kloster)
+      2) Signed Holograph Autograph ("poem will last forever." - Nicholas Kloster)
   - Full 2m 24s real-time (1.0x) original voice 960x540 Kloster A_tau(p_t) HUD film (<20 MB)
   - ~144-episode (1.0s cadence) SHA-256 sealed GEM Causal Chiasm & Filtration Tomography
   - Social-ready exports in /home/cowboy/fieldglass/exports/specimen16_social/:
@@ -148,7 +148,7 @@ def build_specimen16() -> dict:
         im01.thumbnail((1600, 1600), Image.Resampling.LANCZOS)
         im01.save(p01, quality=92, optimize=True)
 
-        # Plate 02: Hand-drawn Scarab Beetle Calligram title page — rotated 90° CW + deskewed upright!
+        # Plate 02: Hand-drawn Scarab Beetle Calligram title page - rotated 90° CW + deskewed upright!
         w4, h4 = im_104.size
         beetle_crop = im_104.crop((int(w4 * 0.165), int(h4 * 0.785), int(w4 * 0.555), int(h4 * 0.960)))
         beetle_up = beetle_crop.transpose(Image.Transpose.ROTATE_270).rotate(
@@ -174,7 +174,7 @@ def build_specimen16() -> dict:
         )
         print(f"  Plate 04_smith_corona_briefcase_vault @ {ts4:.2f}s")
 
-        # Plate 05: "poem will last forever." — Nicholas Kloster signed sheet (110.70s!)
+        # Plate 05: "poem will last forever." - Nicholas Kloster signed sheet (110.70s!)
         im_110 = _extract_exact_4k(SRC16, 110.70, tmp_p / "raw_110.jpg")
         p05 = plates_dir / "05_poem_will_last_forever_signed.jpg"
         im05 = im_110.copy()
@@ -212,7 +212,7 @@ def build_specimen16() -> dict:
             p02,
             assets_dir,
             "scarab_beetle_calligram",
-            title="ENDLESS POEMS — SCARAB BEETLE CALLIGRAM COVER",
+            title="ENDLESS POEMS - SCARAB BEETLE CALLIGRAM COVER",
             subtitle="Original Pen Drawing & Calligram · Nicholas Kloster (Specimen #16 · 2026-11-26)",
             crop_box=(0.25, 0.16, 0.87, 0.84),
             sigma=34.0,
@@ -227,7 +227,7 @@ def build_specimen16() -> dict:
             sig_svg_src,
             assets_dir,
             "poem_will_last_forever_autograph",
-            title="\"POEM WILL LAST FOREVER.\" — NICHOLAS KLOSTER",
+            title="\"POEM WILL LAST FOREVER.\" - NICHOLAS KLOSTER",
             subtitle="Signed Holograph Manuscript Leaf from Smith-Corona Briefcase (Specimen #16)",
             crop_box=(0.02, 0.02, 0.98, 0.98),
             sigma=38.0,

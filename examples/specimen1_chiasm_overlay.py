@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Flowers for Zoe.mp4 — GEM Causal Chiasm Integration + Real-Time A_tau(p_t) Telemetry Overlay Video.
+"""Flowers for Zoe.mp4 - GEM Causal Chiasm Integration + Real-Time A_tau(p_t) Telemetry Overlay Video.
 
 Computes Nicholas Kloster's superlevel-set accessible volume:
     A_tau(p) = |{x in X : p(x) > tau}| = sum_{x in X} 1[p(x) > tau]

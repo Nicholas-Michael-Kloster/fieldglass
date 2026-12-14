@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Fieldglass Specimen #10 — Live Studio Screencast ('Fieldglass Building Itself').
+"""Build Fieldglass Specimen #10 - Live Studio Screencast ('Fieldglass Building Itself').
 
 Source: /home/cowboy/Screencasts/Screencast From 2026-11-25 21-44-19.mp4 (1920x1080, 13m 28s)
 Shows the live Antigravity Fieldglass terminal actively compiling Specimens #4-#9 side-by-side

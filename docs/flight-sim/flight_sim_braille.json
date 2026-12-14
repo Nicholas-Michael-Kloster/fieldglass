@@ -1,6 +1,6 @@
 {
   "id": "flight_sim",
-  "title": "6-DOF FLIGHT DYNAMICS & TELEMETRY HUD — 2x4 UNICODE BRAILLE PLATE",
+  "title": "6-DOF FLIGHT DYNAMICS & TELEMETRY HUD - 2x4 UNICODE BRAILLE PLATE",
   "subtitle": "ISA atmosphere, stall-bounded aerodynamics, bank-to-turn & six-pack HUD · 64-col Braille",
   "cols": 64,
   "rows": 23,

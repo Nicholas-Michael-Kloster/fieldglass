@@ -1,10 +1,10 @@
 # How Fieldglass Works (Build & Remix It Yourself)
 
-Fieldglass looks like magic when a shaky phone clip turns into a flat museum print, a vector engraving, glowing Braille art, and a live CERN-style telemetry HUD—but under the hood it is **five small, approachable Python + FFmpeg techniques**. Once you know these five tricks, you can run them on *anything*: field notebooks, flowers, microscope slides, circuit boards, art sketches, or your own videos.
+Fieldglass looks like magic when a shaky phone clip turns into a flat museum print, a vector engraving, glowing Braille art, and a live CERN-style telemetry HUD-but under the hood it is **five small, approachable Python + FFmpeg techniques**. Once you know these five tricks, you can run them on *anything*: field notebooks, flowers, microscope slides, circuit boards, art sketches, or your own videos.
 
 ---
 
-## Trick 1 — Auto-Picking the Sharpest 4K Frame (Laplacian Focus Score)
+## Trick 1 - Auto-Picking the Sharpest 4K Frame (Laplacian Focus Score)
 
 When you film by hand, 90% of frames have tiny motion blur and 10% are razor sharp. Instead of scrubbing frame-by-frame:
 
@@ -30,7 +30,7 @@ fieldglass frame your_video.mp4 -o sharpest.png --start 14.5 --duration 2.0 --fp
 
 ---
 
-## Trick 2 — Turning a Tilted Phone Photo into a Flat Museum Scan
+## Trick 2 - Turning a Tilted Phone Photo into a Flat Museum Scan
 
 Book photos taken under a desk lamp always have two problems: **perspective trapezoid tilt** and **uneven warm shadows**. Two classic image-processing steps fix both cleanly:
 
@@ -45,14 +45,14 @@ This is one of the best tricks in all of computer vision:
    bg = ndimage.gaussian_filter(gray, sigma=45.0)
    norm = gray / np.maximum(bg, 15.0)
    ```
-   Everywhere there is plain paper—whether brightly lit or in shadow—`gray / bg ≈ 1.0`! Everywhere there is ink, `gray / bg < 0.85`. Lamp shadows disappear instantaneously without losing delicate stippling.
+   Everywhere there is plain paper-whether brightly lit or in shadow-`gray / bg ≈ 1.0`! Everywhere there is ink, `gray / bg < 0.85`. Lamp shadows disappear instantaneously without losing delicate stippling.
 
 > **Bonus Optical Trick (Blue Ballpoint Pen on White Paper):**
-> If you sketched with a fine **blue pen** (like *Birds on a Wire* in Specimen #2), standard grayscale drops half the contrast because the blue channel stays bright. Switch `gray` to **just the Red channel** (`rgb[..., 0]`)—blue ink absorbs red light strongly, so even faint ballpoint lines jump straight off the page!
+> If you sketched with a fine **blue pen** (like *Birds on a Wire* in Specimen #2), standard grayscale drops half the contrast because the blue channel stays bright. Switch `gray` to **just the Red channel** (`rgb[..., 0]`)-blue ink absorbs red light strongly, so even faint ballpoint lines jump straight off the page!
 
 ---
 
-## Trick 3 — Scalable Vector SVG & 2×4 Unicode Braille
+## Trick 3 - Scalable Vector SVG & 2×4 Unicode Braille
 
 Once `clean_illumination()` gives you a clean `ink` array in `[0.0, 1.0]`:
 
@@ -84,17 +84,17 @@ Combining that with a `4×4` Bayer dithering matrix lets even subtle shading app
 
 ---
 
-## Trick 4 — Real-Time Kloster $A_{\tau}(p_t)$ Telemetry Overlay Video
+## Trick 4 - Real-Time Kloster $A_{\tau}(p_t)$ Telemetry Overlay Video
 
 Every video frame is just a NumPy array `(height, width, 3)`:
 
 1. **Stream raw RGB frames out of `ffmpeg`** (`-f rawvideo -pix_fmt rgb24 -`).
 2. For each frame $t$, compute grayscale luminance (`0..255`), normalize `np.bincount(lum, minlength=256)` into a discrete probability distribution $p_t(x)$, and measure:
-   - **Accessible volume**: `A_tau = int(np.sum(p > tau))` — the exact count of luminance states whose probability strictly exceeds $\tau$.
+   - **Accessible volume**: `A_tau = int(np.sum(p > tau))` - the exact count of luminance states whose probability strictly exceeds $\tau$.
    - **Momentum**: `M_tau = A_tau[t] - A_tau[t - fps]` (change per second).
    - **Entropy & purity**: Shannon $H_1$, collision entropy $H_2$, quartic purity $M_4^{1/4}$.
 3. **Feed 1-second episode distributions into Causal Chiasm & Persistent Filtration Tomography** to separate *structural invariants* (tonal states that survive high $\tau$ across the whole clip, like `ink_linework`) from transient noise.
-4. **Composite each 1280×720 HUD frame with Pillow (`ImageDraw`)**—coloring histogram bars gold whenever $p_t(x) > \tau$ so you can literally *see* $A_{\tau}(p_t)$ counted live—and pipe raw RGB bytes straight into a second `ffmpeg` process that muxes back the original stereo audio (`-map 0:v:0 -map 1:a:0`).
+4. **Composite each 1280×720 HUD frame with Pillow (`ImageDraw`)**-coloring histogram bars gold whenever $p_t(x) > \tau$ so you can literally *see* $A_{\tau}(p_t)$ counted live-and pipe raw RGB bytes straight into a second `ffmpeg` process that muxes back the original stereo audio (`-map 0:v:0 -map 1:a:0`).
 
 ```bash
 fieldglass overlay your_clip.mp4 -o my_run/ --nexus 15
@@ -102,11 +102,11 @@ fieldglass overlay your_clip.mp4 -o my_run/ --nexus 15
 
 ---
 
-## Trick 5 — Zero-Cloud USB Phone Showcase
+## Trick 5 - Zero-Cloud USB Phone Showcase
 
 To beam the interactive showcase straight to an Android / Pixel phone over a USB cable (no Wi-Fi router, no cloud upload):
 
-1. Serve the showcase folder on `127.0.0.1:8776` with an HTTP **`Range` (`206 Partial Content`)** handler—this is crucial because mobile Chrome requires byte-range requests to scrub `<video>` tags smoothly.
+1. Serve the showcase folder on `127.0.0.1:8776` with an HTTP **`Range` (`206 Partial Content`)** handler-this is crucial because mobile Chrome requires byte-range requests to scrub `<video>` tags smoothly.
 2. Tunnel the phone's `127.0.0.1:8776` back to your computer over USB:
    ```bash
    adb reverse tcp:8776 tcp:8776
@@ -136,4 +136,4 @@ fieldglass braille ~/Downloads/anything.jpg --cols 60
 fieldglass plate ~/Downloads/anything.jpg -o ~/my_first_specimen --title "MY FIRST FIELDGLASS PLATE"
 ```
 
-Open `~/my_first_specimen/` and inspect the `.svg` and `_braille_preview.png`—you're officially running the full Fieldglass optical pipeline!
+Open `~/my_first_specimen/` and inspect the `.svg` and `_braille_preview.png`-you're officially running the full Fieldglass optical pipeline!

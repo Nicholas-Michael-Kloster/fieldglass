@@ -1,25 +1,25 @@
 #!/usr/bin/env python3
-"""Build Fieldglass Specimen #15 — "The Star-Spangled Banner"
+"""Build Fieldglass Specimen #15 - "The Star-Spangled Banner"
 (American Iconography Visual Impulse-Response Study · 71.2s Real-Time Audio).
 
 Source:
   - /home/cowboy/fieldglass_batch4/zoe_vid_1795717907200/zoe_vid_1795717907200.mp4
     (2026-11-26 12:33, 71.23s, 3840x2160 @ 30fps, full Star-Spangled Banner brass band audio)
   - /home/cowboy/fieldglass_batch4/zoe_vid_1795717907200/zoe_cam_1795717710383.jpg
-    (2026-11-26 12:28, 4K still of the Great Seal of the United States — Obverse)
+    (2026-11-26 12:28, 4K still of the Great Seal of the United States - Obverse)
 
 Every rapid arrow-key click across 50+ iconic American visuals (Great Seal Obverse,
 North America globe, 1850 territorial map, Grand Canyon, White House, NYSE trading floor,
 Mark Twain, Hollywood, Great Seal Reverse "Annuit Coeptis", One-Dollar Bill, Stars & Stripes
 finale) injects an instantaneous step-function impulse into Kloster A_tau(p_t), momentum
-M_0.01, entropy H1/H2, and the live 256-bin luminance histogram — synchronized live to a
+M_0.01, entropy H1/H2, and the live 256-bin luminance histogram - synchronized live to a
 brass band rendition of The Star-Spangled Banner.
 
 Generates:
   - 6 crisp landscape highlight plates + 3x2 contact sheet
   - Matched Obverse & Reverse Great Seal Vector SVGs + 2x4 Unicode Braille:
-      1) Great Seal of the United States — Obverse ("E Pluribus Unum") from 4K still
-      2) Great Seal of the United States — Reverse ("Annuit Coeptis · MDCCLXXVI")
+      1) Great Seal of the United States - Obverse ("E Pluribus Unum") from 4K still
+      2) Great Seal of the United States - Reverse ("Annuit Coeptis · MDCCLXXVI")
   - Real-time (1.0x) 1280x720 landscape-native 16:9 Kloster A_tau(p_t) telemetry film
     with full original Star-Spangled Banner brass band audio
   - 143-episode (0.5s cadence) SHA-256 sealed GEM Causal Chiasm & Filtration Tomography

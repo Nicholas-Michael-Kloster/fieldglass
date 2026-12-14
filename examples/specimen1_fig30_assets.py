@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fig. 30 — Spiranthes elata (Ames & Correll, p. 109, drawn by G. W. Dillon).
+"""Fig. 30 - Spiranthes elata (Ames & Correll, p. 109, drawn by G. W. Dillon).
 
 From the 4K lossless extraction of Flowers for Zoe.mp4, produces:
   1. Perspective-deskewed, archival-toned & pure-ink high-resolution PNG plates
@@ -223,7 +223,7 @@ def build_assets() -> dict[str, str]:
     term_img = Image.new("RGB", (img_w, img_h), (11, 15, 23))
     td = ImageDraw.Draw(term_img)
     td.rounded_rectangle([12, 12, img_w - 12, img_h - 12], radius=12, fill=(14, 19, 29), outline=(72, 98, 132), width=2)
-    td.text((pad_x, pad_y - 2), "FIG. 30 · SPIRANTHES ELATA  —  2x4 UNICODE BRAILLE SPECIMEN", fill=(242, 196, 92), font=title_font)
+    td.text((pad_x, pad_y - 2), "FIG. 30 · SPIRANTHES ELATA  -  2x4 UNICODE BRAILLE SPECIMEN", fill=(242, 196, 92), font=title_font)
     td.text((pad_x, pad_y + 22), f"Ames & Correll · Orchids of Guatemala and Belize (p. 109, G. W. Dillon) · {b_cols}x{len(braille_lines)} Braille", fill=(94, 218, 238), font=br_font)
 
     dot_bits = ((0x01, 0x08), (0x02, 0x10), (0x04, 0x20), (0x40, 0x80))

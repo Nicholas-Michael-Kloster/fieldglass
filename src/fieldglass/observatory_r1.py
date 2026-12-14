@@ -57,7 +57,7 @@ OBSERVATORY_PALETTE: dict[str, str] = {
 }
 
 DISCLAIMER = (
-    "STRICTLY SIMULATED / EDUCATIONAL SANDBOX ONLY — NOT FOR CLINICAL, "
+    "STRICTLY SIMULATED / EDUCATIONAL SANDBOX ONLY - NOT FOR CLINICAL, "
     "DIAGNOSTIC, OR PATIENT-CARE USE."
 )
 
@@ -297,7 +297,7 @@ MSDOS_VIRTUAL_FILES: list[dict[str, Any]] = [
         "clusters": "323",
         "hidden": False,
         "content": (
-            "FIELDGLASS OBSERVATORY — 8086 REAL-MODE SPECIMEN\n"
+            "FIELDGLASS OBSERVATORY - 8086 REAL-MODE SPECIMEN\n"
             "Equation: A_tau(p) = |{x in X : p(x) > tau}|\n"
             "Conventional RAM: 640 KB (655,360 bytes)\n"
             "Free TPA: 600 KB (614,400 bytes) with DOS=HIGH\n"

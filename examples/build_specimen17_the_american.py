@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Build Fieldglass Specimen #17 — "The American" (2012 Poetry Notebook & Studio Reading).
+"""Build Fieldglass Specimen #17 - "The American" (2012 Poetry Notebook & Studio Reading).
 
 Source:
   - /tmp/zoe_s17/zoe_vid_1795732573061.mp4
     (2026-11-26 16:56, 17m 44s [1064.25s], 4K portrait 2160x3840 @ 30fps, stereo studio voice)
 
 Nick and Dr. Helen Ruth Horkan read aloud from Nick's 2012 blue-pen poetry notebook
-("The American", dedicated "For Farkas, wherever you may be") — timestamped by exact
+("The American", dedicated "For Farkas, wherever you may be") - timestamped by exact
 minute of night rather than year ("I've never experienced 1927, but I've experienced
 November 6th, 11:41 p.m."), spanning "I Strike a Match" (Oct 24), "Parking Lot Blues"
 (Oct 25), "Will My Poems Last Forever" (1:45 am Oct 25), "The Makeshift Butterfly",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Fieldglass Specimen #28 — "Blue Poems & Dear Saba" (Dec 27 – Feb 4 Unlined White Poetry Folio).
+"""Build Fieldglass Specimen #28 - "Blue Poems & Dear Saba" (Dec 27 – Feb 4 Unlined White Poetry Folio).
 
 Source:
   - /tmp/zoe_s28/s28.mp4 (zoe_vid_1795743869292.mp4)
@@ -10,7 +10,7 @@ the cognitive epigraph "This Is the Subconscious" ("Underneath the layers of cri
 thought, functions of the conscious mind lay a powerful awareness... a storehouse of
 one's knowledge"), moving through vivid royal-blue ink December 27 leaves ("Night
 Building City / Blue Poems", "Self-Proclaimed Pilgrimage / Where Beauty Hides and
-Kisses Wire", and "Dear Saba" — invoking Italian poet Umberto Saba, Futurism, and
+Kisses Wire", and "Dear Saba" - invoking Italian poet Umberto Saba, Futurism, and
 Surrealism), transitioning into black-ink leaves ("Like Some French Film / Record
 Player Made of Glass and European Wine Corks", signed "The Jazz Moved Into Her Backbone"
 Feb 4), and landscape-turned winter leaves. Scoped cleanly to Nick's own poetry pages

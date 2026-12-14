@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Fieldglass Specimen #19 — "Features and Insomnia" (Sept – Oct 2012 Illustrated Folio).
+"""Build Fieldglass Specimen #19 - "Features and Insomnia" (Sept – Oct 2012 Illustrated Folio).
 
 Source:
   - /tmp/zoe_s19/zoe_vid_1795737568039.mp4
@@ -143,7 +143,7 @@ def build_specimen19() -> dict:
             statue_src,
             assets_dir,
             "half_sketched_statue_drawing_sep11",
-            title='"HALF SKETCHED STATUE" — ORIGINAL ILLUSTRATED POEM (SEP 11, 12)',
+            title='"HALF SKETCHED STATUE" - ORIGINAL ILLUSTRATED POEM (SEP 11, 12)',
             subtitle='Fine-Line Pen Drawing & Manuscript · "Features and Insomnia" (Specimen #19)',
             crop_box=(0.01, 0.01, 0.99, 0.99),
             sigma=42.0,
@@ -154,7 +154,7 @@ def build_specimen19() -> dict:
             braille_cols=76,
         )
 
-        # SVG #2: "Pride Can't Be Bought / 24/7 Cafes" (Sep 11, 12) — 100% spotless hand-free leaf!
+        # SVG #2: "Pride Can't Be Bought / 24/7 Cafes" (Sep 11, 12) - 100% spotless hand-free leaf!
         w2, h2 = im02.size
         p2_col = tuple(int(v) for v in np.median(np.asarray(im02)[int(h2 * 0.25):int(h2 * 0.50), int(w2 * 0.75):int(w2 * 0.92)].reshape(-1, 3), axis=0))
         im02_lvl = im02.rotate(3.0, resample=Image.Resampling.BICUBIC, expand=False, fillcolor=p2_col)

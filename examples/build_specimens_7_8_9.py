@@ -2,13 +2,13 @@
 """Build Fieldglass Specimens #7, #8, and #9 directly into /home/cowboy/fieldglass/docs/.
 
 - Specimen #7 (20:10): Flow Visualization (Wolfgang Merzkirch, 1987, Linda Hall Library)
-  — Linda Hall Ex Libris Bookplate (Swan & Three Gauntlets) + Fig. 2.48 Cross-Hatched
+  - Linda Hall Ex Libris Bookplate (Swan & Three Gauntlets) + Fig. 2.48 Cross-Hatched
   ABLATION Pattern on Teflon Cone (Nachtsheim & Larson, 1971) + full real-time voice telemetry
 - Specimen #8 (20:25): Festschrift Zoller (Dissertationes Botanicae 196, 1993)
-  — Blank-Book Calibration Baseline + Ulrich Kull Hexagonal Sociocultural System (Wissenschaft)
+  - Blank-Book Calibration Baseline + Ulrich Kull Hexagonal Sociocultural System (Wissenschaft)
   + Post-Glacial Europe & Africa Maps + 12x Kloster A_tau(p_t) timelapse
-- Specimen #9 (21:21): FLAGSHIP — "Let There Be Light" (Nick & Dr. Helen Ruth Horkan)
-  — Full 15-minute auto-straightened upright live-voice Kloster telemetry film + Ogham "Doctor"
+- Specimen #9 (21:21): FLAGSHIP - "Let There Be Light" (Nick & Dr. Helen Ruth Horkan)
+  - Full 15-minute auto-straightened upright live-voice Kloster telemetry film + Ogham "Doctor"
   SVG/Braille + Antique Thomas Moore Irish Harp Cover SVG/Braille + 180-episode Chiasm!
 """
 
@@ -266,10 +266,10 @@ def build_specimen9() -> dict:
     plate_specs = [
         ("01_dr_helen_chalkboard_jellyfish", "Dr. Helen Ruth Horkan & Jellyfish Board", 64.0, 2.5, 0, None),
         ("02_moths_ballet_boots_still_life", "Moths, Ballet Shoes, Boots & Genome", 79.5, 2.5, 0, None),
-        ("03_lalla_rookh_open_spread", "Thomas Moore — Lalla Rookh (1817)", 309.5, 2.5, 90, None),
+        ("03_lalla_rookh_open_spread", "Thomas Moore - Lalla Rookh (1817)", 309.5, 2.5, 90, None),
         ("04_thomas_moore_irish_harp_cover", "Thomas Moore Antique Gilt Irish Harp", 366.0, 2.5, 90, None),
         ("05_ogham_doctor_script", "Ancient Irish Ogham 'DOCTOR' Script", 818.0, 2.5, 0, None),
-        ("06_nick_and_helen_let_there_be_light", "Nick & Dr. Helen — 'Let There Be Light'", 874.5, 2.5, 0, None),
+        ("06_nick_and_helen_let_there_be_light", "Nick & Dr. Helen - 'Let There Be Light'", 874.5, 2.5, 0, None),
     ]
     tiles = []
     pmap: dict[str, Path] = {}

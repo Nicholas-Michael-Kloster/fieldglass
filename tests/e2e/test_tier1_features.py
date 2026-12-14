@@ -260,7 +260,7 @@ def test_f5_subject_relative_links_resolve(docs_root: Path, subject: str) -> Non
 
 
 # ---------------------------------------------------------------------------
-# F6: Zoe Hospital Edition — Windows 7-Era Non-Clinical (6 tests)
+# F6: Zoe Hospital Edition - Windows 7-Era Non-Clinical (6 tests)
 # ---------------------------------------------------------------------------
 def test_f6_zoe_hospital_html_pages_valid_and_nonclinical(docs_root: Path) -> None:
     for fname in ("index.html", "zoe_hospital_kiosk.html"):

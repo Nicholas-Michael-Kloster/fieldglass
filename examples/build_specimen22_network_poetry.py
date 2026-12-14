@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Fieldglass Specimen #22 — "Network Poetry" (1974 DEC Minicomputer Networks × The Beetle).
+"""Build Fieldglass Specimen #22 - "Network Poetry" (1974 DEC Minicomputer Networks × The Beetle).
 
 Source:
   - /tmp/zoe_s22/s22_3g2.mp4 (zoe_vid_1795739486089.mp4)
@@ -10,9 +10,9 @@ Corporation (DEC) classic "Introduction to Minicomputer Networks" as poetry, int
 with his own Scarab Beetle calligram title page ("Endless Poems for the Soul Who Won't
 Slumber Until Gold and Beetles Are His Sunrise" / "unpublishable bullshit") and signed
 June 18th poem ("Though for some reason I push the sun across the sky everyday, like the
-Beetle"). Includes Nick's studio commentary mapping Fig. 10 ("That looks like organisms —
-jellyfish stuff. Computers are jellyfish!") and Fig. 11 ("Host processor — Zoe. Front-end
-processor — Nick. Everything right here is me, you, everybody, but computer form!"),
+Beetle"). Includes Nick's studio commentary mapping Fig. 10 ("That looks like organisms -
+jellyfish stuff. Computers are jellyfish!") and Fig. 11 ("Host processor - Zoe. Front-end
+processor - Nick. Everything right here is me, you, everybody, but computer form!"),
 followed by Dr. Helen Ruth Horkan stepping in to turn pages through the PDP-10/PDP-11/40
 network diagrams.
 

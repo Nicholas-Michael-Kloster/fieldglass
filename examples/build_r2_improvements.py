@@ -1973,7 +1973,7 @@ def _build_subject_html(
 <div class="wrap">
   <header style="border-color:{accent}">
     <div class="kicker">Fieldglass R2 Structured Improvement Dossier · {esc(spec["category"])}</div>
-    <h1 style="color:{accent}">{esc(spec["display_name"])} — {esc(spec["subtitle"])}</h1>
+    <h1 style="color:{accent}">{esc(spec["display_name"])} - {esc(spec["subtitle"])}</h1>
     <div class="eq">{esc(EQUATION)}</div>
     <p class="sub">{esc(spec["tagline"])}. {esc(spec["scope_note"])}</p>
     <div class="nav-links">
@@ -2463,7 +2463,7 @@ def build_all(docs_root: str | Path = REPO_ROOT / "docs") -> dict[str, Any]:
             braille_lines,
             subj_dir,
             slug,
-            title=f"{spec['display_name'].upper()} — 2x4 BRAILLE ARCHITECTURE PLATE",
+            title=f"{spec['display_name'].upper()} - 2x4 BRAILLE ARCHITECTURE PLATE",
             subtitle=f"{spec['subtitle']} · 72 cols · executed=False",
         )
         braille_text = Path(braille_bundle["txt"]).read_text(encoding="utf-8")
@@ -2531,7 +2531,7 @@ def build_all(docs_root: str | Path = REPO_ROOT / "docs") -> dict[str, Any]:
             "milestone": "M2",
             "slug": slug,
             "display_name": spec["display_name"],
-            "title": f"{spec['display_name']} — Structured Improvement Dossier",
+            "title": f"{spec['display_name']} - Structured Improvement Dossier",
             "tagline": spec["tagline"],
             "category": spec["category"],
             "domain_filter": spec["domain_filter"],

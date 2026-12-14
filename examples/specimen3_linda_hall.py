@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fieldglass Specimen #3 — Linda Hall Library (Kansas City, MO).
+"""Fieldglass Specimen #3 - Linda Hall Library (Kansas City, MO).
 
 Processes the real-world Linda Hall Library 4K 60fps stacks walkthrough
 (`PXL_20261125_211807786.mp4`, 9.82 s, stereo ambient audio) + ZoeLearn field
@@ -183,7 +183,7 @@ def extract_linda_hall_plates() -> dict[str, Path]:
 def build_chromatography_and_corridor_assets(plates: dict[str, Path]) -> dict[str, str]:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
 
-    # 1. Hero Scientific Figure: Separation of Plasma Proteins, p. 236 — Fig. 1 MK-521 Affinity Chromatography Elution Patterns
+    # 1. Hero Scientific Figure: Separation of Plasma Proteins, p. 236 - Fig. 1 MK-521 Affinity Chromatography Elution Patterns
     im = Image.open(plates["05_plasma_proteins_elution_fig1"]).convert("RGB")
     w, h = im.size
     # Crop specifically to the crisp Fig. 1 chromatography graph region (top half of page, y: 0.28..0.525, x: 0.04..0.82)
@@ -218,7 +218,7 @@ def build_chromatography_and_corridor_assets(plates: dict[str, Path]) -> dict[st
     fig.patches.append(plt.Rectangle((0.022, 0.032), 0.956, 0.936, fill=False, edgecolor="#8c7f68", linewidth=1.2, transform=fig.transFigure))
     fig.patches.append(plt.Rectangle((0.030, 0.044), 0.940, 0.912, fill=False, edgecolor="#c4b89f", linewidth=0.6, transform=fig.transFigure))
     fig.text(0.5, 0.102, "LINDA HALL LIBRARY · SEPARATION OF PLASMA PROTEINS (p. 236)", ha="center", va="center", fontsize=11.5, fontweight="bold", family="serif", color="#181b20")
-    fig.text(0.5, 0.064, "Fig. 1 — Comparative elution patterns from MK-521 affinity column (lung homogenates) · Kansas City, MO", ha="center", va="center", fontsize=8.4, style="italic", family="serif", color="#4e5259")
+    fig.text(0.5, 0.064, "Fig. 1 - Comparative elution patterns from MK-521 affinity column (lung homogenates) · Kansas City, MO", ha="center", va="center", fontsize=8.4, style="italic", family="serif", color="#4e5259")
     fig.savefig(svg_path, format="svg", facecolor=fig.get_facecolor())
     plt.close(fig)
 
@@ -231,7 +231,7 @@ def build_chromatography_and_corridor_assets(plates: dict[str, Path]) -> dict[st
         br_lines,
         ASSETS_DIR,
         "linda_hall_fig1_chromatography",
-        title="LINDA HALL LIBRARY — FIG. 1 MK-521 AFFINITY CHROMATOGRAPHY",
+        title="LINDA HALL LIBRARY - FIG. 1 MK-521 AFFINITY CHROMATOGRAPHY",
         subtitle="Separation of Plasma Proteins (p. 236) · 76-col Unicode Braille",
     )
 
@@ -251,7 +251,7 @@ def build_chromatography_and_corridor_assets(plates: dict[str, Path]) -> dict[st
         corridor_lines,
         ASSETS_DIR,
         "linda_hall_stacks_corridor",
-        title="LINDA HALL LIBRARY — SCIENCE STACKS CORRIDOR",
+        title="LINDA HALL LIBRARY - SCIENCE STACKS CORRIDOR",
         subtitle="Architectural Edge-Field Study (4K) · Kansas City, MO · 64-col Braille",
     )
 

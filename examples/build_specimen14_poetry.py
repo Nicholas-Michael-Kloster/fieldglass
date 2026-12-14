@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Fieldglass Specimen #14 — Original Handwritten December Poetry Manuscript
+"""Build Fieldglass Specimen #14 - Original Handwritten December Poetry Manuscript
 ("The Yellow House", "Hands", "If I Were a Dog" & "Scribbling Immortality").
 
 Source: /home/cowboy/fieldglass_batch3/zoe_vid_1795675081866/zoe_vid_1795675081866.mp4

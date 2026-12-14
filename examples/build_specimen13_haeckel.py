@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Build Fieldglass Specimen #13 — Ernst Haeckel: Kunstformen der Natur
+"""Build Fieldglass Specimen #13 - Ernst Haeckel: Kunstformen der Natur
 (Art Forms in Nature · Copper-Plate Ecology & Radiolarian Geometry).
 
 Source: /home/cowboy/fieldglass_ics/zoe_vid_1795668015763/zoe_vid_1795668015763.mp4
 (22:58, 17m 54s, portrait 2160x3840 @ 120fps, Nick & Dr. Helen Ruth Horkan).
 
-Dr. Helen Ruth Horkan's Linda Hall Library selection — Ernst Haeckel's folio plates
+Dr. Helen Ruth Horkan's Linda Hall Library selection - Ernst Haeckel's folio plates
 (Radiolaria, Phaeodaria, Siphonophora, Echinoidea, Gorgonida, Narcomedusae,
 Nepenthaceae, Ctenophora) paired with her studio commentary on Haeckel's invention
 of ecology, Cnidarian planktonic embryogenesis, and 19th-century multi-plate copper

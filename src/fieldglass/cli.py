@@ -37,7 +37,7 @@ def _parse_corners(raw: str) -> list[tuple[float, float]]:
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="fieldglass",
-        description="Fieldglass — Phone-to-telemetry & specimen field instrument (Kloster A_tau(p), SVG, 2x4 Braille, Chiasm).",
+        description="Fieldglass - Phone-to-telemetry & specimen field instrument (Kloster A_tau(p), SVG, 2x4 Braille, Chiasm).",
     )
     p.add_argument("--version", action="version", version=f"fieldglass {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)

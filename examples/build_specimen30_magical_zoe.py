@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Fieldglass Milestone Specimen #30 — "Let's Create Something Magical"
+"""Build Fieldglass Milestone Specimen #30 - "Let's Create Something Magical"
 (Zoe / Zooey 4K Animated Studio Intro & Rainbow Sparkle Impulse Study · 5.0s Real-Time Audio).
 
 Source:
@@ -100,7 +100,7 @@ def build_specimen30() -> dict:
         pmap["05_rainbow_constellation_swirl"],
         assets_dir,
         "zoe_zooey_rainbow_sparkle",
-        title='"LET\'S CREATE SOMETHING MAGICAL!" — ZOE / ZOOEY (3.6s)',
+        title='"LET\'S CREATE SOMETHING MAGICAL!" - ZOE / ZOOEY (3.6s)',
         subtitle="Edge-Field Engraving Vector SVG & 72-Col Braille · Milestone Specimen #30",
         crop_box=(0.06, 0.02, 0.94, 0.98),
         levels=(0.24, 0.42, 1.2),
@@ -112,7 +112,7 @@ def build_specimen30() -> dict:
         pmap["03_warm_studio_greeting"],
         assets_dir,
         "zoe_zooey_studio_greeting",
-        title='"HI, I\'M ZOE!" — SUNLIT ART STUDIO PORTRAIT (1.5s)',
+        title='"HI, I\'M ZOE!" - SUNLIT ART STUDIO PORTRAIT (1.5s)',
         subtitle="Edge-Field Engraving Vector SVG & 72-Col Braille · Milestone Specimen #30",
         crop_box=(0.12, 0.02, 0.88, 0.98),
         levels=(0.24, 0.42, 1.2),

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Fieldglass Specimen #26 — "Midnight Moon" (July 2012 – Sept 2013 Multi-Ink Pocket Notebooks).
+"""Build Fieldglass Specimen #26 - "Midnight Moon" (July 2012 – Sept 2013 Multi-Ink Pocket Notebooks).
 
 Source:
   - /tmp/zoe_s26/s26.mp4 (zoe_vid_1795742182023.mp4)

@@ -1,4 +1,4 @@
-"""Fieldglass — Phone-to-Telemetry & Specimen Field Instrument.
+"""Fieldglass - Phone-to-Telemetry & Specimen Field Instrument.
 
 Turn any real-world video or photo into:
   1. Laplacian focus-scored 4K frames

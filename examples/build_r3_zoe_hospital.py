@@ -195,7 +195,7 @@ def build_chiasm_and_summary(out_dir: Path) -> tuple[dict, dict, list[str]]:
     write_chiasm_svg(
         out_dir / "chiasm_tomography.svg",
         title="ZOE HOSPITAL EDITION · CAUSAL CHIASM & FILTRATION TOMOGRAPHY",
-        subtitle="Windows 7 SP1 (NT 6.1) Simulated Ambient Ward-Calm Drill — Non-Clinical / Educational Only",
+        subtitle="Windows 7 SP1 (NT 6.1) Simulated Ambient Ward-Calm Drill - Non-Clinical / Educational Only",
         chiasm=chiasm_nexus,
         tomography=tomography,
         per_sec_a004=a004,
@@ -1488,7 +1488,7 @@ def generate_kiosk_markup(is_hta: bool = False) -> str:
   <div class="wrap">
     <div class="alert-banner">
       <span class="alert-tag">NON-CLINICAL NOTICE:</span>
-      SIMULATED / EDUCATIONAL ONLY — NOT FOR CLINICAL USE — NO CLINICAL CERTIFICATION CLAIMED
+      SIMULATED / EDUCATIONAL ONLY - NOT FOR CLINICAL USE - NO CLINICAL CERTIFICATION CLAIMED
     </div>
 
     <div class="header-box">
@@ -1535,7 +1535,7 @@ def generate_kiosk_markup(is_hta: bool = False) -> str:
       </table>
 
       <div class="speech-draft" id="commSpeechDraft">
-        SIMULATED COMMUNICATION DRILL READY — Select a comfort drill tile or type a custom non-clinical drill message below.
+        SIMULATED COMMUNICATION DRILL READY - Select a comfort drill tile or type a custom non-clinical drill message below.
       </div>
 
       <div style="margin: 8px 0;">
@@ -1648,7 +1648,7 @@ def generate_kiosk_markup(is_hta: bool = False) -> str:
     </div>
 
     <div class="alert-banner" style="margin-top: 14px;">
-      SIMULATED / EDUCATIONAL ONLY — NOT FOR CLINICAL USE — contract: fieldglass-causal-chiasm/v1 — executed=false — sentience_claimed=false — tokens_used=0
+      SIMULATED / EDUCATIONAL ONLY - NOT FOR CLINICAL USE - contract: fieldglass-causal-chiasm/v1 - executed=false - sentience_claimed=false - tokens_used=0
     </div>
   </div>
 
@@ -1769,7 +1769,7 @@ def generate_kiosk_markup(is_hta: bool = False) -> str:
       commLog = [];
       var draftEl = typeof document !== "undefined" ? document.getElementById("commSpeechDraft") : null;
       if (draftEl) {{
-        setText(draftEl, "SIMULATED COMMUNICATION DRILL READY — Log cleared.");
+        setText(draftEl, "SIMULATED COMMUNICATION DRILL READY - Log cleared.");
       }}
       renderCommLog();
     }}
@@ -2439,7 +2439,7 @@ def generate_index_html(chiasm_report: dict, summary: dict) -> str:
 <head>
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>Zoe Hospital Edition (Windows 7-Era, Non-Clinical) — Fieldglass Observatory</title>
+  <title>Zoe Hospital Edition (Windows 7-Era, Non-Clinical) - Fieldglass Observatory</title>
   <style type="text/css">
     body {{
       margin: 0;
@@ -2584,7 +2584,7 @@ def generate_index_html(chiasm_report: dict, summary: dict) -> str:
 <body>
   <div class="wrap">
     <div class="alert-banner">
-      SIMULATED / EDUCATIONAL ONLY — NOT FOR CLINICAL, DIAGNOSTIC, OR PATIENT-CARE USE — NO CLINICAL CERTIFICATION CLAIMED
+      SIMULATED / EDUCATIONAL ONLY - NOT FOR CLINICAL, DIAGNOSTIC, OR PATIENT-CARE USE - NO CLINICAL CERTIFICATION CLAIMED
     </div>
 
     <div class="hero">
@@ -2689,7 +2689,7 @@ def generate_index_html(chiasm_report: dict, summary: dict) -> str:
     </div>
 
     <div class="alert-banner">
-      SIMULATED / EDUCATIONAL ONLY — NOT FOR CLINICAL USE — Report SHA-256: {esc(chiasm_report["report_sha256"])}
+      SIMULATED / EDUCATIONAL ONLY - NOT FOR CLINICAL USE - Report SHA-256: {esc(chiasm_report["report_sha256"])}
     </div>
   </div>
 </body>

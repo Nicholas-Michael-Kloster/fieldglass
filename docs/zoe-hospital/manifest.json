@@ -18,18 +18,18 @@
   "files": [
     {
       "path": "index.html",
-      "bytes": 9528,
-      "sha256": "b2b74a4b298e8bf88a9590dddfbba23e5470ee9c4b77e1ea8b55511e6cee5ac9"
+      "bytes": 9518,
+      "sha256": "b9c5130f72ee730be337b5aa71d23f0d9908f8a56bb111a716c5c9ef3b46e9b1"
     },
     {
       "path": "zoe_hospital_kiosk.html",
-      "bytes": 47046,
-      "sha256": "ba0c0e746449efa6360ec5b7c18dc3bf4711521e73ebd1e6771b6c4ee3f670c1"
+      "bytes": 47028,
+      "sha256": "169f67d960cb96d37380f7869c9a2df84378fba5e1bf86486e61566831a8d755"
     },
     {
       "path": "zoe_hospital_kiosk.hta",
-      "bytes": 47348,
-      "sha256": "dd30d4bd5d2575fb8346cc7642fcd544e2e2848f0a468bcc1dc90479bdf9adc7"
+      "bytes": 47330,
+      "sha256": "2aa1cccbea60441abdbfb2f88e1193251b7f8a35ced3eea5f22fcc7499ad6ace"
     },
     {
       "path": "zoe_hospital_win7.py",
@@ -43,8 +43,8 @@
     },
     {
       "path": "chiasm_tomography.svg",
-      "bytes": 6439,
-      "sha256": "3308f0da04c10084464824f0cada95fbe2e28bc56bb4fcada3ad27a8478f7a80"
+      "bytes": 6437,
+      "sha256": "2e6a1dbc7ffdaf008390e9f62712b96ca58cec8f4c63980fc5829e0c490a4219"
     },
     {
       "path": "chiasm_report.json",
@@ -67,5 +67,5 @@
       "sha256": "766b8bf02983385bb3b10966e6fc3efad008a74b6d05f03f8553bd51dce250c4"
     }
   ],
-  "report_sha256": "9464b4334c49d9befaaff2ed25891eee439625cb2ad5b1abf69b5bf1093bc9f4"
+  "report_sha256": "154f43278191d73c3aebbe7115627c3ab60b75e801f0778127a35b7ce5fc2188"
 }

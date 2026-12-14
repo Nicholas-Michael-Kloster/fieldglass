@@ -194,7 +194,7 @@ def write_flight_plate_svg(out_path: Path) -> Path:
 def write_medical_plate_svg(out_path: Path) -> Path:
     elems: list[str] = [
         '<rect x="64" y="116" width="872" height="40" fill="#1b1916" rx="4"/>',
-        '<text x="500" y="141" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#f6f1e4">SIMULATED / EDUCATIONAL SANDBOX ONLY — NOT FOR CLINICAL, DIAGNOSTIC, OR PATIENT-CARE USE</text>',
+        '<text x="500" y="141" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#f6f1e4">SIMULATED / EDUCATIONAL SANDBOX ONLY - NOT FOR CLINICAL, DIAGNOSTIC, OR PATIENT-CARE USE</text>',
     ]
     # 1. Synthetic ECG PQRST trace
     ecg_pts = []
@@ -313,7 +313,7 @@ def render_msdos_preview(out_png: Path, msdos: MSDOS8086Model, telem: dict[str, 
     step0 = preview_dos.step_instruction()
     regs = step0["registers"]
     d.rounded_rectangle([24, 140, 820, 844], radius=12, fill=(7, 10, 16), outline=C_BORDER, width=2)
-    d.text((48, 158), "C:\\> COMMAND.COM — VIRTUAL SESSION", fill=C_GOLD, font=_font(18, bold=True, mono=True))
+    d.text((48, 158), "C:\\> COMMAND.COM - VIRTUAL SESSION", fill=C_GOLD, font=_font(18, bold=True, mono=True))
     term_lines = [
         "C:\\> VER",
         "MS-DOS Version 6.22 (8086 Educational Real-Mode Model)",
@@ -445,7 +445,7 @@ def render_medical_preview(out_png: Path, telem: dict[str, Any]) -> Path:
     d.rounded_rectangle([24, 130, 1576, 184], radius=10, fill=(108, 22, 34), outline=C_RUBY, width=3)
     d.text(
         (56, 146),
-        "SIMULATED / EDUCATIONAL ONLY — NOT FOR CLINICAL USE   (clinical_use=false | clinical_certification_claimed=false)",
+        "SIMULATED / EDUCATIONAL ONLY - NOT FOR CLINICAL USE   (clinical_use=false | clinical_certification_claimed=false)",
         fill=(255, 232, 232),
         font=_font(20, bold=True, mono=True),
     )
@@ -1299,19 +1299,19 @@ def build_medical_html(telem: dict[str, Any]) -> str:
     var infOut = document.getElementById("infOut");
     if (!Number.isFinite(dose) || !Number.isFinite(wt) || !Number.isFinite(conc) || dose < 0 || wt <= 0) {{
       infOut.style.color = "var(--ruby)";
-      infOut.textContent = "Validation error: Enter finite positive values (Dose >= 0, Mass > 0, Concentration > 0) — STRICTLY SIMULATED / NON-CLINICAL";
+      infOut.textContent = "Validation error: Enter finite positive values (Dose >= 0, Mass > 0, Concentration > 0) - STRICTLY SIMULATED / NON-CLINICAL";
     }} else if (conc <= 0) {{
       infOut.style.color = "var(--ruby)";
-      infOut.textContent = "Validation error: Concentration must be > 0 — STRICTLY SIMULATED / NON-CLINICAL";
+      infOut.textContent = "Validation error: Concentration must be > 0 - STRICTLY SIMULATED / NON-CLINICAL";
     }} else {{
       var mlHr = (dose * wt * 60.0) / conc;
       var gttMin = (mlHr * 20) / 60.0;
       if (!Number.isFinite(mlHr) || !Number.isFinite(gttMin)) {{
         infOut.style.color = "var(--ruby)";
-        infOut.textContent = "Validation error: Calculated rate exceeds finite bounds — STRICTLY SIMULATED / NON-CLINICAL";
+        infOut.textContent = "Validation error: Calculated rate exceeds finite bounds - STRICTLY SIMULATED / NON-CLINICAL";
       }} else {{
         infOut.style.color = "var(--gold)";
-        infOut.textContent = "Educational Formula Rate: " + mlHr.toFixed(2) + " mL/hr (" + gttMin.toFixed(2) + " gtt/min @ 20 gtt/mL) — STRICTLY SIMULATED / NON-CLINICAL";
+        infOut.textContent = "Educational Formula Rate: " + mlHr.toFixed(2) + " mL/hr (" + gttMin.toFixed(2) + " gtt/min @ 20 gtt/mL) - STRICTLY SIMULATED / NON-CLINICAL";
       }}
     }}
   }}
@@ -1602,7 +1602,7 @@ def _build_domain(
         plate_svg_path,
         out_dir,
         slug,
-        title=braille_title or f"{title.upper()} — 2x4 UNICODE BRAILLE PLATE",
+        title=braille_title or f"{title.upper()} - 2x4 UNICODE BRAILLE PLATE",
         subtitle=f"{subtitle} · 64-col Braille",
     )
 
@@ -1723,12 +1723,12 @@ def build_all() -> dict[str, dict[str, Any]]:
             preview_fn=lambda p: render_medical_preview(p, med_telem),
             html_fn=lambda: build_medical_html(med_telem),
             highlights=[
-                "STRICTLY SIMULATED / EDUCATIONAL ONLY — NOT FOR CLINICAL USE",
+                "STRICTLY SIMULATED / EDUCATIONAL ONLY - NOT FOR CLINICAL USE",
                 "Synthetic ECG PQRST, Beer-Lambert 660/940nm SpO2, Capnography & P-V Loop",
                 "Educational dimensional-analysis infusion rate calculator",
             ],
             extra_flags=dict(NON_CLINICAL_FLAGS),
-            braille_title="MEDICAL SANDBOX (NON-CLINICAL) — 2x4 BRAILLE PLATE",
+            braille_title="MEDICAL SANDBOX (NON-CLINICAL) - 2x4 BRAILLE PLATE",
         ),
         "software": _build_domain(
             dir_name="software",

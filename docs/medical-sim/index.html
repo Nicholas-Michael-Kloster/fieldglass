@@ -153,7 +153,7 @@
   </header>
   
 <div class="disclaimer-banner" role="alert">
-  STRICTLY SIMULATED / EDUCATIONAL SANDBOX ONLY — NOT FOR CLINICAL, DIAGNOSTIC, OR PATIENT-CARE USE.<br/>
+  STRICTLY SIMULATED / EDUCATIONAL SANDBOX ONLY - NOT FOR CLINICAL, DIAGNOSTIC, OR PATIENT-CARE USE.<br/>
   <span class="mono" style="font-size:0.78rem;font-weight:400;">
     clinical_use: false · educational_simulation_only: true · clinical_certification_claimed: false · executed: false · tokens_used: 0
   </span>
@@ -320,19 +320,19 @@
     var infOut = document.getElementById("infOut");
     if (!Number.isFinite(dose) || !Number.isFinite(wt) || !Number.isFinite(conc) || dose < 0 || wt <= 0) {
       infOut.style.color = "var(--ruby)";
-      infOut.textContent = "Validation error: Enter finite positive values (Dose >= 0, Mass > 0, Concentration > 0) — STRICTLY SIMULATED / NON-CLINICAL";
+      infOut.textContent = "Validation error: Enter finite positive values (Dose >= 0, Mass > 0, Concentration > 0) - STRICTLY SIMULATED / NON-CLINICAL";
     } else if (conc <= 0) {
       infOut.style.color = "var(--ruby)";
-      infOut.textContent = "Validation error: Concentration must be > 0 — STRICTLY SIMULATED / NON-CLINICAL";
+      infOut.textContent = "Validation error: Concentration must be > 0 - STRICTLY SIMULATED / NON-CLINICAL";
     } else {
       var mlHr = (dose * wt * 60.0) / conc;
       var gttMin = (mlHr * 20) / 60.0;
       if (!Number.isFinite(mlHr) || !Number.isFinite(gttMin)) {
         infOut.style.color = "var(--ruby)";
-        infOut.textContent = "Validation error: Calculated rate exceeds finite bounds — STRICTLY SIMULATED / NON-CLINICAL";
+        infOut.textContent = "Validation error: Calculated rate exceeds finite bounds - STRICTLY SIMULATED / NON-CLINICAL";
       } else {
         infOut.style.color = "var(--gold)";
-        infOut.textContent = "Educational Formula Rate: " + mlHr.toFixed(2) + " mL/hr (" + gttMin.toFixed(2) + " gtt/min @ 20 gtt/mL) — STRICTLY SIMULATED / NON-CLINICAL";
+        infOut.textContent = "Educational Formula Rate: " + mlHr.toFixed(2) + " mL/hr (" + gttMin.toFixed(2) + " gtt/min @ 20 gtt/mL) - STRICTLY SIMULATED / NON-CLINICAL";
       }
     }
   }

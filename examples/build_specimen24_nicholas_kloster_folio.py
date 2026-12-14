@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Fieldglass Specimen #24 — "NICHOLAS KLOSTER" Loose-Leaf Manuscript ("Destiny", "Find Your Muse" & "Satie").
+"""Build Fieldglass Specimen #24 - "NICHOLAS KLOSTER" Loose-Leaf Manuscript ("Destiny", "Find Your Muse" & "Satie").
 
 Source:
   - /tmp/zoe_s24/s24_1g2.mp4 (zoe_vid_1795740367625.mp4)
@@ -8,8 +8,8 @@ Source:
 Loose-leaf unlined white poetry manuscript fronted by a minimalist typewritten title sheet
 ("NICHOLAS KLOSTER"), filmed alongside Thumbs ("Thumbelina") the calico cat inspecting
 the live Antigravity Fieldglass terminal while Erik Satie plays in the studio. Uniquely
-includes an archival poem mentioning "Chopin plays, / Chopin plays, / Satie" — filmed live
-to our Erik Satie studio soundtrack — alongside "I Remember My Father Being Big / And I
+includes an archival poem mentioning "Chopin plays, / Chopin plays, / Satie" - filmed live
+to our Erik Satie studio soundtrack - alongside "I Remember My Father Being Big / And I
 Forgive Him", "Find Your Muse / Like the Roses in November", and "Destiny Is Like a Woman".
 
 Generates:
@@ -154,7 +154,7 @@ def build_specimen24() -> dict:
             destiny_src,
             assets_dir,
             "destiny_is_like_a_woman",
-            title='"DESTINY IS LIKE A WOMAN" — NICHOLAS KLOSTER',
+            title='"DESTINY IS LIKE A WOMAN" - NICHOLAS KLOSTER',
             subtitle='Signed Unlined Pencil Holograph · "NICHOLAS KLOSTER" Manuscript (Specimen #24)',
             crop_box=(0.01, 0.01, 0.99, 0.99),
             sigma=24.0,
@@ -192,7 +192,7 @@ def build_specimen24() -> dict:
             muse_src,
             assets_dir,
             "find_your_muse_roses_november",
-            title='"FIND YOUR MUSE / ROSES IN NOVEMBER" — NICHOLAS KLOSTER',
+            title='"FIND YOUR MUSE / ROSES IN NOVEMBER" - NICHOLAS KLOSTER',
             subtitle='Signed Unlined Holograph Leaf · "NICHOLAS KLOSTER" Manuscript (Specimen #24)',
             crop_box=(0.01, 0.01, 0.99, 0.99),
             sigma=34.0,

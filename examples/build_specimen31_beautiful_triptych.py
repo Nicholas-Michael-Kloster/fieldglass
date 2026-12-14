@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Fieldglass Specimen #31 — "Beautiful With a Capital B"
+"""Build Fieldglass Specimen #31 - "Beautiful With a Capital B"
 (Original Generative Triptych: Mughal Girih Geometry, Violet Meadow in Poplar Snow & Starship 6-DOF Catch).
 
 100% original pure-math visuals, physics simulation, and additive-synthesis stereo audio
@@ -676,7 +676,7 @@ def build_specimen31() -> dict:
         pmap["01_mughal_girih_rosette"],
         assets_dir,
         "punjab_girih_rosette",
-        title='"BEAUTIFUL WITH A CAPITAL B" — MUGHAL 10-FOLD GIRIH ROSETTE',
+        title='"BEAUTIFUL WITH A CAPITAL B" - MUGHAL 10-FOLD GIRIH ROSETTE',
         subtitle="Compass-and-Straightedge Islamic Star Tessellation SVG & 72-Col Braille · Specimen #31",
         crop_box=(0.14, 0.03, 0.86, 0.97),
         levels=(0.24, 0.42, 1.2),
@@ -688,7 +688,7 @@ def build_specimen31() -> dict:
         pmap["03_violet_meadow_poplar_snow"],
         assets_dir,
         "violet_meadow_poplar_snow",
-        title="VIOLET MEADOW IN DRIFTING POPLAR SNOW — BOTANICAL STUDY",
+        title="VIOLET MEADOW IN DRIFTING POPLAR SNOW - BOTANICAL STUDY",
         subtitle="Procedural Wildflower & Curl-Wind Fluff Vector SVG & 72-Col Braille · Specimen #31",
         crop_box=(0.06, 0.04, 0.94, 0.96),
         levels=(0.25, 0.44, 1.2),

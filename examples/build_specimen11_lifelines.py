@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Fieldglass Specimen #11 — ASCE Guide to Post-Earthquake Investigation of Lifelines.
+"""Build Fieldglass Specimen #11 - ASCE Guide to Post-Earthquake Investigation of Lifelines.
 
 Unifies all 3 sequential recordings of the May 1997 ASCE Technical Council on Lifeline
 Earthquake Engineering (TCLEE) Monograph into a single orientation-corrected archive entry:

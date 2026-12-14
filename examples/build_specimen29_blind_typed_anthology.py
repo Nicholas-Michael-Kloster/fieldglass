@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Build Fieldglass Specimen #29 — "A Deal With Bach & My Birds" (Signed Blind-Typed Anthology).
+"""Build Fieldglass Specimen #29 - "A Deal With Bach & My Birds" (Signed Blind-Typed Anthology).
 
 Source:
   - /tmp/zoe_s29/s29.mp4 (zoe_vid_1795745169189.mp4)
     (2026-11-26 20:19, anthology span [0:00–12:38 / 758.0s], 4K portrait 2160x3840 @ 30fps)
 
 Cover-to-cover capture of Nicholas Kloster's hand-signed typewritten first-draft poetry
-anthology — composed with the monitor switched off in uninterrupted single-take flow
+anthology - composed with the monitor switched off in uninterrupted single-take flow
 states ("All first time goes, no edits"). Highlights "A poem a forest a woman / full of
 music like a city on fire", the Savio & Greevo dialogue ("A Deal with death, about a
-play. With Bach in background." — echoing "Sovio · 6-25-1840" from Specimen #23), the
+play. With Bach in background." - echoing "Sovio · 6-25-1840" from Specimen #23), the
 Tom Waits homage "It is raining some where / the piano plays backwards", "an afair with
 rain" ("walked through the rain, like a bookstore"), "to a boy with alligator skin"
 (Dinah Washington & Ella Fitzgerald), and "my birds" ("Dance with me... Silence is
@@ -186,7 +186,7 @@ def build_specimen29() -> dict:
             birds_src,
             assets_dir,
             "my_birds_silence_is_perfect",
-            title='"MY BIRDS — DANCE WITH ME · SILENCE IS PERFECT."',
+            title='"MY BIRDS - DANCE WITH ME · SILENCE IS PERFECT."',
             subtitle="Blind-Typed First-Draft Broadside · Nicholas Kloster Anthology (Specimen #29)",
             crop_box=(0.01, 0.01, 0.99, 0.99),
             sigma=26.0,

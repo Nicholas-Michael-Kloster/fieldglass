@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Fieldglass Specimen #20 — "Everything Is Singular" (July–Aug 2013 Yellow-Cover Folio).
+"""Build Fieldglass Specimen #20 - "Everything Is Singular" (July–Aug 2013 Yellow-Cover Folio).
 
 Source:
   - /tmp/zoe_s20/part1_2g9.mp4 (zoe_vid_1795738293581.mp4)
@@ -118,7 +118,7 @@ def build_specimen20() -> dict:
         make_contact_sheet(tiles, plates_dir / "contact_sheet_specimen20.jpg", cols=3, tile_w=420, tile_h=560)
 
         # 2) Two Archival Vector SVGs + 72-Col 2x4 Braille Broadsides!
-        # SVG #1: "Beauty Is Singular" (7/25/13 · Nicholas Kloster) — 100% hand-free lined page!
+        # SVG #1: "Beauty Is Singular" (7/25/13 · Nicholas Kloster) - 100% hand-free lined page!
         w2, h2 = im02.size
         arr2 = np.asarray(im02, dtype=np.uint8)
         p2_col = tuple(int(v) for v in np.median(arr2[int(h2 * 0.30):int(h2 * 0.45), int(w2 * 0.72):int(w2 * 0.90)].reshape(-1, 3), axis=0))
@@ -178,7 +178,7 @@ def build_specimen20() -> dict:
             monastery_src,
             assets_dir,
             "traveling_solitude_monastery",
-            title='"TRAVELING SOLITUDE MONASTERY" — NICHOLAS KLOSTER',
+            title='"TRAVELING SOLITUDE MONASTERY" - NICHOLAS KLOSTER',
             subtitle='Signed Holograph Leaf · "Everything Is Singular" 2013 Notebook (Specimen #20)',
             crop_box=(0.01, 0.01, 0.99, 0.99),
             sigma=36.0,

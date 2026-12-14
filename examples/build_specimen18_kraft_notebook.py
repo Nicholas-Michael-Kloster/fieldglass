@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Fieldglass Specimen #18 — Kraft-Paper Poetry Manuscript (Oct 29 – Nov 29, 2012).
+"""Build Fieldglass Specimen #18 - Kraft-Paper Poetry Manuscript (Oct 29 – Nov 29, 2012).
 
 Source:
   - /tmp/zoe_s18/zoe_vid_1795736059543.mp4
@@ -93,7 +93,7 @@ def build_specimen18() -> dict:
         )
         print(f"  Plate 03_final_poem_nov5 @ {ts3:.1f}s")
 
-        # Plate 04: "My Charcoal Knowledge / I Have My Hands" (Nov 19, 4:11 pm — rotated 90° CCW upright!)
+        # Plate 04: "My Charcoal Knowledge / I Have My Hands" (Nov 19, 4:11 pm - rotated 90° CCW upright!)
         im04 = _extract_exact_4k(SRC18, 988.0, tmp_p / "raw_04.jpg").transpose(Image.Transpose.ROTATE_90)
         p04 = plates_dir / "04_charcoal_knowledge_hands_nov19.jpg"
         im04.thumbnail((1600, 1600), Image.Resampling.LANCZOS)

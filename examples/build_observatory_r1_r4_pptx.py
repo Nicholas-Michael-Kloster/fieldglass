@@ -4,7 +4,7 @@
 Covers R1 (MS-DOS, Flight Sim, Medical Sim [Non-Clinical], Software),
 R2 (Improvements Hub + dedicated slides for ChatGPT, Anthropic, Grok, SpaceX,
 and Claire aka Grimes + KPI Synthesis),
-R3 (Zoe Hospital Edition — Windows 7 SP1, Non-Clinical), and
+R3 (Zoe Hospital Edition - Windows 7 SP1, Non-Clinical), and
 R4/R5 (Observatory Integration, Media Hygiene & Verification).
 
 Outputs byte-identical .pptx files to:
@@ -650,7 +650,7 @@ def build_slide_01_cover(prs: Presentation, data: Dict[str, Any], tmp_dir: pathl
 
     add_non_clinical_banner(
         slide, 0.82, 5.04, 6.22,
-        "SIMULATED / EDUCATIONAL ONLY — NOT FOR CLINICAL USE (clinical_use=False)",
+        "SIMULATED / EDUCATIONAL ONLY - NOT FOR CLINICAL USE (clinical_use=False)",
         dark=True,
     )
 
@@ -831,7 +831,7 @@ def build_slide_05_r1_medical(prs: Presentation, data: Dict[str, Any], tmp_dir: 
     d = data["r1"]["medical-sim"]
     bullets = [
         ("Synthetic Biomedical Signals:", "Educational Gaussian PQRST ECG trace, 660/940 nm Beer-Lambert SpO₂ curve, capnography plateau, and P-V compliance loop."),
-        ("Dimensional Infusion Math:", "Classroom-only mL/hr rate and dose-unit sanity checker — zero patient data, zero hardware drivers."),
+        ("Dimensional Infusion Math:", "Classroom-only mL/hr rate and dose-unit sanity checker - zero patient data, zero hardware drivers."),
         ("Hard Non-Clinical Contract:", "JSON explicitly enforces clinical_use=False, educational_simulation_only=True, clinical_certification_claimed=False."),
         ("Steady-State Sandbox:", "16 simulated episodes maintain Past A_0.10 = 7 → Future A_0.10 = 7 (EI = 0.00224 bits, H1 = 2.9675 bits)."),
     ]
@@ -839,9 +839,9 @@ def build_slide_05_r1_medical(prs: Presentation, data: Dict[str, Any], tmp_dir: 
         prs, 5,
         "04 · R1 Domain 3 · Strictly Non-Clinical",
         "Simulated Medical Equipment Sandbox (Educational Only)",
-        "Synthetic biomedical waveform and optics sandbox — strictly simulated/educational, making zero clinical or diagnostic claims.",
+        "Synthetic biomedical waveform and optics sandbox - strictly simulated/educational, making zero clinical or diagnostic claims.",
         C_RUBY, True, d, bullets,
-        "STRICTLY SIMULATED / EDUCATIONAL SANDBOX ONLY — NOT FOR CLINICAL, DIAGNOSTIC, OR PATIENT-CARE USE",
+        "STRICTLY SIMULATED / EDUCATIONAL SANDBOX ONLY - NOT FOR CLINICAL, DIAGNOSTIC, OR PATIENT-CARE USE",
         tmp_dir,
     )
 
@@ -944,7 +944,7 @@ def _build_r2_subject_slide(
     add_header_footer(
         slide, slide_num,
         eyebrow,
-        f"{s['display_name']} — Structured Improvement Dossier ({s['category']})",
+        f"{s['display_name']} - Structured Improvement Dossier ({s['category']})",
         s["tagline"],
         dark=dark, accent=accent,
     )
@@ -1066,7 +1066,7 @@ def build_slide_14_r3_win7_arch(prs: Presentation, data: Dict[str, Any], tmp_dir
 
     add_non_clinical_banner(
         slide, 0.55, 1.30, 12.23,
-        "STRICTLY SIMULATED / EDUCATIONAL ONLY — NOT FOR CLINICAL, DIAGNOSTIC, OR PATIENT-CARE USE — NO CLINICAL CERTIFICATION CLAIMED",
+        "STRICTLY SIMULATED / EDUCATIONAL ONLY - NOT FOR CLINICAL, DIAGNOSTIC, OR PATIENT-CARE USE - NO CLINICAL CERTIFICATION CLAIMED",
         dark=True,
     )
 
@@ -1219,7 +1219,7 @@ def build_slide_16_r4_r5_summary(prs: Presentation) -> None:
 
     add_non_clinical_banner(
         slide, 0.78, 5.94, 11.77,
-        "SIMULATED / EDUCATIONAL ONLY — medical-sim & zoe-hospital claim ZERO clinical, diagnostic, or patient-care certification.",
+        "SIMULATED / EDUCATIONAL ONLY - medical-sim & zoe-hospital claim ZERO clinical, diagnostic, or patient-care certification.",
         dark=True,
     )
 

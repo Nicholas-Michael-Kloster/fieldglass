@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Fieldglass Specimen #12 — Dr. Helen Ruth Horkan: Pluripotent Stem Cells,
+"""Build Fieldglass Specimen #12 - Dr. Helen Ruth Horkan: Pluripotent Stem Cells,
 Developmental Biology & Chromatin ("From the Minute You're Born").
 
 Source: /home/cowboy/fieldglass_ics/zoe_vid_1795664242948/zoe_vid_1795664242948.mp4
@@ -7,7 +7,7 @@ Source: /home/cowboy/fieldglass_ics/zoe_vid_1795664242948/zoe_vid_1795664242948.
 
 Preserves 100% of Dr. Helen Ruth Horkan's complete 19m 44s live science lecture & dialogue:
   - Act I (0:00-5:40): Standing Presenter Mode before the chalk Cnidarian/Jellyfish
-    blackboard ("From the minute you're born, you're dying" — DNA damage, ROS,
+    blackboard ("From the minute you're born, you're dying" - DNA damage, ROS,
     pluripotent stem cells in worms/corals/jellyfish/anemones, bioethics & equity).
   - Act II (5:40-10:15): Seated Developmental Biology Masterclass (primordial germ cells,
     meiosis I & II, protamines, synaptonemal complex & recombination, zygote -> blastomere

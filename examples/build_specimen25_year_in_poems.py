@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Fieldglass Specimen #25 — "Neruda and I" (Dec 2012 – Oct 2013 Complete Year-Long Journal).
+"""Build Fieldglass Specimen #25 - "Neruda and I" (Dec 2012 – Oct 2013 Complete Year-Long Journal).
 
 Source:
   - /tmp/zoe_s25/s25_5g4.mp4 (zoe_vid_1795740868240.mp4)

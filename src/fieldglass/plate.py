@@ -381,7 +381,7 @@ def render_braille_preview_png(
     braille_lines: Sequence[str],
     out_png: str | Path,
     *,
-    title: str = "FIELDGLASS — 2x4 UNICODE BRAILLE SPECIMEN",
+    title: str = "FIELDGLASS - 2x4 UNICODE BRAILLE SPECIMEN",
     subtitle: str = "",
 ) -> Path:
     """Render Unicode Braille lines as crisp glowing dots on dark obsidian (zero font glyph gaps)."""

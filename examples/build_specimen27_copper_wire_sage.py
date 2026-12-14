@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Fieldglass Specimen #27 — "Copper Wire & The Sage" (Sept 2 – Oct 3 Unlined Cream Pocket Notebook).
+"""Build Fieldglass Specimen #27 - "Copper Wire & The Sage" (Sept 2 – Oct 3 Unlined Cream Pocket Notebook).
 
 Source:
   - /tmp/zoe_s27/s27.mp4 (zoe_vid_1795743364658.mp4)

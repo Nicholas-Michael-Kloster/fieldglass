@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Fieldglass Specimen #21 — "Everything Is Singular" Part II (Aug–Nov 2013 & Blue vs. Black Ink).
+"""Build Fieldglass Specimen #21 - "Everything Is Singular" Part II (Aug–Nov 2013 & Blue vs. Black Ink).
 
 Source:
   - /tmp/zoe_s21/s21_2g3.mp4 (zoe_vid_1795738895173.mp4)
@@ -150,7 +150,7 @@ def build_specimen21() -> dict:
             atom_src,
             assets_dir,
             "atom_and_molecule_blue_ink",
-            title='"I AM AN ATOM, YOU ARE THE MOLECULE" — NICHOLAS KLOSTER',
+            title='"I AM AN ATOM, YOU ARE THE MOLECULE" - NICHOLAS KLOSTER',
             subtitle='Red-Channel Blue-Ink Holograph · "Everything Is Singular" Part II (Specimen #21)',
             crop_box=(0.01, 0.01, 0.99, 0.99),
             sigma=34.0,

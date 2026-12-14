@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Build Fieldglass Specimen #23 — Yellow Folder: "Unpublishable Bullshit" & Time-Traveling "Sovio" Leaves.
+"""Build Fieldglass Specimen #23 - Yellow Folder: "Unpublishable Bullshit" & Time-Traveling "Sovio" Leaves.
 
 Source:
   - /tmp/zoe_s23/s23_825m.mp4 (zoe_vid_1795740161734.mp4)
     (2026-11-26 18:45, 2m 39s [158.86s], 4K portrait 2160x3840 @ 30fps)
 
 Complete flip-through of Nicholas Kloster's yellow folder of loose unlined handwritten
-and typewritten poetry sheets (Summer 2012 — the companion folio to Specimen #22's Scarab
+and typewritten poetry sheets (Summer 2012 - the companion folio to Specimen #22's Scarab
 Beetle "Unpublishable Bullshit" cover). Features "What Exactly Makes a Poem?" (June 19th),
 "Fairy Tales and Stories of Hope" (signed), "Whispering Into the Def Ears of Un-Lined
 Paper" (signed), "Kiss Me Silently / The Matador" (6-27-12), and Nick's playful sequence
 of fictitiously back-dated poems signed "Sovio" (6-25-1840, 6-25-1857, 6-25-1837,
-6-25-1833 — "Just trying to mess with my own head from the past!").
+6-25-1833 - "Just trying to mess with my own head from the past!").
 
 Generates:
   - 6 crisp GPS-scrubbed upright 4K plates + 3x2 contact sheet
@@ -147,7 +147,7 @@ def build_specimen23() -> dict:
             fairy_src,
             assets_dir,
             "fairy_tales_and_stories_of_hope",
-            title='"FAIRY TALES AND STORIES OF HOPE" — NICHOLAS KLOSTER',
+            title='"FAIRY TALES AND STORIES OF HOPE" - NICHOLAS KLOSTER',
             subtitle="Signed Unlined Holograph Sheet · Yellow Folder Poetry Manuscript (Specimen #23)",
             crop_box=(0.01, 0.01, 0.99, 0.99),
             sigma=36.0,
@@ -183,7 +183,7 @@ def build_specimen23() -> dict:
             tree_src,
             assets_dir,
             "five_hundred_year_old_tree_sovio_1840",
-            title='"THE 500 YEAR OLD TREE" — SOVIO (6-25-1840)',
+            title='"THE 500 YEAR OLD TREE" - SOVIO (6-25-1840)',
             subtitle="Typewritten & Signed Time-Traveling Leaf · Yellow Folder Manuscript (Specimen #23)",
             crop_box=(0.01, 0.01, 0.99, 0.99),
             sigma=30.0,
