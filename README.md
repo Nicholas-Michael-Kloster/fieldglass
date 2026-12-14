@@ -1,8 +1,5 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/python-3.10%2B%20pure%20local-53A4C2?style=flat-square&labelColor=0E1012" alt="Python 3.10+ local">
-  <img src="https://img.shields.io/badge/tests-182%20passed-E9E3D3?style=flat-square&labelColor=0E1012" alt="182 tests passed">
-  <img src="https://img.shields.io/badge/archive-31%20specimens%20%2B%20R1--R4-53A4C2?style=flat-square&labelColor=0E1012" alt="31 specimens + R1-R4">
-  <img src="https://img.shields.io/badge/license-MIT-2E6E86?style=flat-square&labelColor=0E1012" alt="MIT License">
+  <img src="https://komarev.com/ghpvc/?username=Ablation-Tool&color=grey" alt="Profile views">
 </p>
 
 # Fieldglass
