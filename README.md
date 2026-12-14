@@ -1,12 +1,30 @@
-# Fieldglass
+<p align="center">
+  <img src="https://img.shields.io/badge/python-3.10%2B%20pure%20local-53A4C2?style=flat-square&labelColor=0E1012" alt="Python 3.10+ local">
+  <img src="https://img.shields.io/badge/tests-182%20passed-E9E3D3?style=flat-square&labelColor=0E1012" alt="182 tests passed">
+  <img src="https://img.shields.io/badge/archive-31%20specimens%20%2B%20R1--R4-53A4C2?style=flat-square&labelColor=0E1012" alt="31 specimens + R1-R4">
+  <img src="https://img.shields.io/badge/license-MIT-2E6E86?style=flat-square&labelColor=0E1012" alt="MIT License">
+</p>
 
-![](https://komarev.com/ghpvc/?username=Ablation-Tool&color=grey)
+# Fieldglass
 
 **Phone-to-telemetry & specimen field instrument** - turn any real-world phone video or botanical drawing into crisp 4K focus-selected plates, perspective-deskewed archival prints, scalable vector SVGs, 2x4 Unicode Braille specimens, real-time **Kloster $A_{\tau}(p_t)$** telemetry videos, **Causal Chiasm** filtration tomography, and a zero-cloud USB showcase.
 
 > **Live Interactive Showcase (GitHub Pages):** **[https://nicholas-michael-kloster.github.io/fieldglass/](https://nicholas-michael-kloster.github.io/fieldglass/)**
 > **Step-by-Step Guide ("How It Works & Do It Yourself"):** **[HOW_IT_WORKS.md](HOW_IT_WORKS.md)**
 > **Observatory Expansion Presentation (R1-R4):** **[Fieldglass_Observatory_Expansion.pptx](Fieldglass_Observatory_Expansion.pptx)** (`docs/Fieldglass_Observatory_Expansion.pptx`)
+
+## Architecture & Dataflow
+
+```text
+4K Phone Video / Botanical Drawing / Specimen Image
+  |
+  +-- plate.py / deskew.py ---> Sharpest Laplacian 4K plate + homography deskew + shadow removal
+  +-- svg_braille.py ---------> Scalable vector SVG broadside + 2x4 Unicode Braille specimen
+  +-- metrics.py / overlay.py -> Kloster A_tau(p_t), H_1, H_2, M_4^(1/4), Causal Chiasm tomography
+  |
+  +---> showcase.py ----------> Loopback HTTP 206 Byte-Range workbench (:8776) & USB ADB push
+  +---> observatory_r1..r4 ---> R1-R4 deterministic simulators, 25 dossiers, Hospital Win7, 16-slide .pptx
+```
 
 ---
 
@@ -161,7 +179,17 @@ PYTHONPATH=src:/home/cowboy/security-tools/lib/python3.14/site-packages /usr/bin
 
 ## Design, Epistemic & Repository Constraints (R5)
 - **100% local & offline** (`tokens_used = 0`, no cloud APIs, loopback-only default server `127.0.0.1`).
-- **Transparent & non-clinical measurement** (`executed = False`, `sentience_claimed = False`, `auto_flash_allowed = False`; `medical-sim` and `zoe-hospital` enforce `clinical_use = False`, `educational_simulation_only = True`, `clinical_certification_claimed = False`).
+- **Transparent & non-clinical measurement** (`advisory_only = True`, `clinical_action_authorized = False`, `cure_claim = False`, `wet_lab_validation_required = True`, `sentience_claimed = False`, `zoe_clone_claimed = False`, `l5_agi_qualified = False`, `executed = False`, `auto_flash_allowed = False`; `medical-sim` and `zoe-hospital` enforce `clinical_use = False`, `educational_simulation_only = True`, `clinical_certification_claimed = False`).
 - **Media & size hygiene**: Every file under `docs/` is strictly `< 50 MB` (`52,428,800` bytes), and all media assets strip GPS/EXIF metadata (`-map_metadata -1` / metadata-free encoding).
 - **Repository & publishing gates**: Never run `git add -A` (always stage explicit files); never touch external local `zoe-monorepo` checkouts; any update to `Nicholas-Michael-Kloster/Zoe` `README.md` uses **only** the GitHub Git Data API.
 - **Companion monorepo integration**: mirrored in [Nicholas-Michael-Kloster/Zoe](https://github.com/Nicholas-Michael-Kloster/Zoe) (`guiai.gem.zoe_fieldglass`, `:8765/fieldglass`, and Zoe Android `FieldglassActivity`) alongside `guiai.gem.chiasm` and `guiai.gem.zoe_braille_studio`.
+
+## Repository Layout
+
+```text
+src/fieldglass/         Core CLI, plate/deskew, SVG/Braille, Kloster A_tau overlay, R1-R3 builders
+examples/               Deterministic R1-R4 build scripts and PPTX presentation generator
+docs/                   31 specimen broadsides, telemetry videos, Causal Chiasm reports, R1-R3 HTML
+tests/                  182 unit and E2E verification tests (test_r1..r4, tests/e2e/)
+HOW_IT_WORKS.md         Step-by-step operator field guide
+```
