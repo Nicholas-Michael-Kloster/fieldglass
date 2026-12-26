@@ -23,10 +23,15 @@ from .metrics import (
     shannon_h1,
 )
 from .plate import (
+    auto_orient_text,
     clean_illumination,
+    compute_plate_signature,
+    detect_adjacent_overlaps,
     extract_sharpest_frame,
     image_to_braille,
+    load_oriented_rgb,
     perspective_deskew,
+    process_plate_batch,
     render_braille_preview_png,
     trace_ink_to_svg,
 )
@@ -45,9 +50,14 @@ __all__ = [
     "causal_chiasm",
     "persistent_filtration_tomography",
     "extract_sharpest_frame",
+    "load_oriented_rgb",
+    "auto_orient_text",
+    "compute_plate_signature",
+    "detect_adjacent_overlaps",
     "perspective_deskew",
     "clean_illumination",
     "trace_ink_to_svg",
     "image_to_braille",
+    "process_plate_batch",
     "render_braille_preview_png",
 ]

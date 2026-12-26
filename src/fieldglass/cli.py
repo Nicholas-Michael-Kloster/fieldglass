@@ -14,6 +14,7 @@ from PIL import Image
 from . import __version__
 from .overlay import render_telemetry_overlay
 from .plate import (
+    auto_orient_text,
     clean_illumination,
     extract_sharpest_frame,
     image_to_braille,
@@ -58,6 +59,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_plate.add_argument("--subtitle", default="", help="Plate subtitle")
     p_plate.add_argument("--corners", type=_parse_corners, default=None, help="Optional 4 normalized corners (TL,TR,BR,BL)")
     p_plate.add_argument("--cols", type=int, default=72, help="Braille width in characters (default: 72)")
+    p_plate.add_argument("--no-auto-orient", action="store_true", help="Disable 0-token 90-degree text-line auto-rotation")
 
     p_batch = sub.add_parser("batch", help="Process a directory of photos in parallel using Vishkin CSR heaviest-first scheduling")
     p_batch.add_argument("source", help="Input directory containing PNG/JPG/WEBP photos")
@@ -67,6 +69,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_batch.add_argument("--cols", type=int, default=64, help="Braille width in characters (default: 64)")
     p_batch.add_argument("--no-svg", action="store_true", help="Skip vector SVG tracing for maximum throughput")
     p_batch.add_argument("--no-braille", action="store_true", help="Skip 2x4 Unicode Braille rendering")
+    p_batch.add_argument("--no-auto-orient", action="store_true", help="Disable 0-token 90-degree text-line auto-rotation")
 
     p_br = sub.add_parser("braille", help="Print a crisp 2x4 Unicode Braille specimen straight to your terminal")
     p_br.add_argument("image", help="Input image path")
@@ -109,6 +112,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         out = Path(args.out_dir).expanduser().resolve()
         out.mkdir(parents=True, exist_ok=True)
         oriented = load_oriented_rgb(src)
+        orient_info = {"rotated_ccw_90": False, "close_ratio": 1.0, "var_ratio": 1.0, "quadrants_used": 0}
+        if not args.no_auto_orient and not args.corners:
+            oriented, orient_info = auto_orient_text(oriented)
         work = perspective_deskew(oriented, args.corners) if args.corners else oriented
         ink, archival, bw = clean_illumination(work)
         stem = src.stem
@@ -120,7 +126,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         from .plate import ink_to_braille_lines
         lines = ink_to_braille_lines(ink, cols=args.cols)
         br = save_braille_bundle(lines, out, stem, title=args.title, subtitle=args.subtitle)
-        print(json.dumps({"archival": str(arch_path), "ink_bw": str(bw_path), "svg": str(svg_path), "braille": br}, indent=2))
+        print(json.dumps({"archival": str(arch_path), "ink_bw": str(bw_path), "svg": str(svg_path), "braille": br, "orientation": orient_info}, indent=2))
         return 0
 
     if args.cmd == "batch":
@@ -137,6 +143,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             workers=args.workers,
             emit_svg=not args.no_svg,
             emit_braille=not args.no_braille,
+            auto_orient=not args.no_auto_orient,
         )
         print(json.dumps(manifest, indent=2))
         return 0

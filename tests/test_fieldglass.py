@@ -23,7 +23,10 @@ from fieldglass.metrics import (
 )
 from fieldglass.overlay import write_chiasm_svg
 from fieldglass.plate import (
+    auto_orient_text,
     clean_illumination,
+    compute_plate_signature,
+    detect_adjacent_overlaps,
     ink_to_braille_lines,
     laplacian_sharpness,
     load_oriented_rgb,
@@ -184,4 +187,51 @@ def test_vishkin_csr_parallel_batch_processing(tmp_path: Path):
         assert Path(item["archival"]).is_file()
         assert Path(item["svg"]).is_file()
         assert item["a_tau_008"] >= 1
+    assert manifest["output_slot_prefix"] == [0, 1, 2, 3]
+    assert manifest["fepia_robustness_radius"]["min_radius_pixels"] > 0.0
+    assert manifest["stnt_slack_summary"]["total_worker_cpu_sec"] >= 0.0
+
+
+def test_auto_orient_text_and_sliding_window_overlap(tmp_path: Path):
+    # Synthesize a crisp printed text-line page (horizontal lines of word-like blocks)
+    page = Image.new("RGB", (640, 480), (244, 238, 224))
+    d = ImageDraw.Draw(page)
+    for y in range(44, 440, 22):
+        for x in range(44, 590, 22):
+            if (x + y) % 5 != 0:
+                d.rectangle([x, y, x + 16, y + 6], fill=(24, 22, 20))
+
+    upright_out, upright_meta = auto_orient_text(page)
+    assert upright_meta["rotated_ccw_90"] is False
+    assert upright_out.size == (640, 480)
+    assert upright_meta["close_ratio"] > 1.0
+
+    # Rotate 90 degrees CW (simulating Pixel flat-book capture with upright gravity EXIF)
+    sideways = page.transpose(Image.Transpose.ROTATE_270)
+    assert sideways.size == (480, 640)
+    fixed_out, fixed_meta = auto_orient_text(sideways)
+    assert fixed_meta["rotated_ccw_90"] is True
+    assert fixed_out.size == (640, 480)
+    assert fixed_meta["close_ratio"] < 0.62
+
+    # Sliding-window overlap check: identical + shifted copy should warn; distinct page should not
+    shifted = Image.new("RGB", (640, 480), (244, 238, 224))
+    shifted.paste(page, (24, 0))
+    distinct = Image.new("RGB", (640, 480), (244, 238, 224))
+    dd = ImageDraw.Draw(distinct)
+    for y in range(60, 420, 45):
+        dd.ellipse([120, y - 10, 520, y + 14], outline=(24, 22, 20), width=4)
+
+    sigs = [
+        {"index": 1, "file": "p1.png", **compute_plate_signature(page)},
+        {"index": 2, "file": "p2_dup.png", **compute_plate_signature(page)},
+        {"index": 3, "file": "p3_shift.png", **compute_plate_signature(shifted)},
+        {"index": 4, "file": "p4_distinct.png", **compute_plate_signature(distinct)},
+    ]
+    pairs, warns = detect_adjacent_overlaps(sigs)
+    assert len(pairs) == 3
+    assert pairs[0]["overlap_detected"] is True and pairs[0]["dhash_hamming"] == 0
+    assert pairs[1]["overlap_detected"] is True and pairs[1]["poc_z"] >= 10.5
+    assert pairs[2]["overlap_detected"] is False
+    assert len(warns) == 2
 
