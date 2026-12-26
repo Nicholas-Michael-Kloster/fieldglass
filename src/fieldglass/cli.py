@@ -17,7 +17,9 @@ from .plate import (
     clean_illumination,
     extract_sharpest_frame,
     image_to_braille,
+    load_oriented_rgb,
     perspective_deskew,
+    process_plate_batch,
     save_braille_bundle,
     trace_ink_to_svg,
 )
@@ -56,6 +58,15 @@ def build_parser() -> argparse.ArgumentParser:
     p_plate.add_argument("--subtitle", default="", help="Plate subtitle")
     p_plate.add_argument("--corners", type=_parse_corners, default=None, help="Optional 4 normalized corners (TL,TR,BR,BL)")
     p_plate.add_argument("--cols", type=int, default=72, help="Braille width in characters (default: 72)")
+
+    p_batch = sub.add_parser("batch", help="Process a directory of photos in parallel using Vishkin CSR heaviest-first scheduling")
+    p_batch.add_argument("source", help="Input directory containing PNG/JPG/WEBP photos")
+    p_batch.add_argument("-o", "--out-dir", default="fieldglass_batch_out", help="Output directory")
+    p_batch.add_argument("--title", default="FIELDGLASS BATCH", help="Plate title prefix")
+    p_batch.add_argument("--workers", type=int, default=None, help="Parallel worker count (default: auto CPU cores)")
+    p_batch.add_argument("--cols", type=int, default=64, help="Braille width in characters (default: 64)")
+    p_batch.add_argument("--no-svg", action="store_true", help="Skip vector SVG tracing for maximum throughput")
+    p_batch.add_argument("--no-braille", action="store_true", help="Skip 2x4 Unicode Braille rendering")
 
     p_br = sub.add_parser("braille", help="Print a crisp 2x4 Unicode Braille specimen straight to your terminal")
     p_br.add_argument("image", help="Input image path")
@@ -97,8 +108,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         src = Path(args.image).expanduser().resolve()
         out = Path(args.out_dir).expanduser().resolve()
         out.mkdir(parents=True, exist_ok=True)
-        with Image.open(src) as im:
-            work = perspective_deskew(im.convert("RGB"), args.corners) if args.corners else im.convert("RGB")
+        oriented = load_oriented_rgb(src)
+        work = perspective_deskew(oriented, args.corners) if args.corners else oriented
         ink, archival, bw = clean_illumination(work)
         stem = src.stem
         arch_path = out / f"{stem}_archival.png"
@@ -110,6 +121,24 @@ def main(argv: Sequence[str] | None = None) -> int:
         lines = ink_to_braille_lines(ink, cols=args.cols)
         br = save_braille_bundle(lines, out, stem, title=args.title, subtitle=args.subtitle)
         print(json.dumps({"archival": str(arch_path), "ink_bw": str(bw_path), "svg": str(svg_path), "braille": br}, indent=2))
+        return 0
+
+    if args.cmd == "batch":
+        src_dir = Path(args.source).expanduser().resolve()
+        exts = {".jpg", ".jpeg", ".png", ".webp"}
+        imgs = sorted(p for p in src_dir.iterdir() if p.is_file() and p.suffix.lower() in exts)
+        if not imgs:
+            raise SystemExit(f"No PNG/JPG/WEBP images found in {src_dir}")
+        manifest = process_plate_batch(
+            imgs,
+            args.out_dir,
+            title_prefix=args.title,
+            cols=args.cols,
+            workers=args.workers,
+            emit_svg=not args.no_svg,
+            emit_braille=not args.no_braille,
+        )
+        print(json.dumps(manifest, indent=2))
         return 0
 
     if args.cmd == "braille":

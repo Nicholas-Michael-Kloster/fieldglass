@@ -26,7 +26,9 @@ from fieldglass.plate import (
     clean_illumination,
     ink_to_braille_lines,
     laplacian_sharpness,
+    load_oriented_rgb,
     perspective_deskew,
+    process_plate_batch,
     render_braille_preview_png,
     trace_ink_to_svg,
 )
@@ -132,3 +134,54 @@ def test_chiasm_svg_and_range_server(tmp_path: Path):
     finally:
         srv.shutdown()
         srv.server_close()
+
+
+def test_fast_bg_illumination_parity_and_exif_transpose(tmp_path: Path):
+    # Synthetic 1280x960 page with shadow gradient + crisp dark bars
+    h, w = 960, 1280
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    grad = 185.0 + 45.0 * (xx / w) - 20.0 * (yy / h)
+    grad[200:260, 150:1100] = 35.0
+    grad[450:520, 300:950] = 40.0
+    rgb = np.stack([grad, grad, grad], axis=-1).clip(0, 255).astype(np.uint8)
+    img = Image.fromarray(rgb)
+
+    ink_fast, _, _ = clean_illumination(img, sigma=45.0, fast_bg=True)
+    ink_full, _, _ = clean_illumination(img, sigma=45.0, fast_bg=False)
+    mae = float(np.mean(np.abs(ink_fast - ink_full)))
+    assert mae < 0.015, f"fast_bg MAE too high: {mae}"
+
+    # Verify EXIF orientation tag 6 (rotate 90 deg CW -> portrait becomes landscape)
+    rot_path = tmp_path / "exif_rot.jpg"
+    rect = Image.new("RGB", (200, 100), (240, 235, 220))
+    exif = rect.getexif()
+    exif[274] = 6  # Orientation = 90 deg CW
+    rect.save(rot_path, exif=exif)
+    oriented = load_oriented_rgb(rot_path)
+    assert oriented.size == (100, 200)
+
+
+def test_vishkin_csr_parallel_batch_processing(tmp_path: Path):
+    # Create 3 images of different sizes (skewed work) to verify CSR prefix + deterministic order
+    imgs = []
+    for idx, (w, h) in enumerate([(240, 180), (480, 360), (320, 240)], 1):
+        im = Image.new("RGB", (w, h), (242, 236, 222))
+        d = ImageDraw.Draw(im)
+        d.rectangle([20, 20, w - 20, 48], fill=(20, 18, 16))
+        d.line([(20, 80), (w - 20, h - 30)], fill=(25, 25, 25), width=4)
+        p = tmp_path / f"cap_{idx:02d}.png"
+        im.save(p)
+        imgs.append(p)
+
+    out_dir = tmp_path / "batch_out"
+    manifest = process_plate_batch(imgs, out_dir, title_prefix="TEST CSR", cols=32, workers=2)
+    assert manifest["count"] == 3
+    assert manifest["schedule_policy"] == "vishkin_csr_heaviest_first"
+    assert manifest["csr_pixel_prefix"] == [0, 240 * 180, 240 * 180 + 480 * 360, 240 * 180 + 480 * 360 + 320 * 240]
+    assert [item["index"] for item in manifest["items"]] == [1, 2, 3]
+    assert (out_dir / "batch_manifest.json").is_file()
+    for item in manifest["items"]:
+        assert Path(item["archival"]).is_file()
+        assert Path(item["svg"]).is_file()
+        assert item["a_tau_008"] >= 1
+

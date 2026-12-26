@@ -3,17 +3,28 @@
 from __future__ import annotations
 
 from collections.abc import Sequence as AbcSequence
+from concurrent.futures import ProcessPoolExecutor, as_completed
 import json
 import math
 import numbers
+import os
 from pathlib import Path
 import subprocess
 import tempfile
+import time
 from typing import Any, Sequence
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 from scipy import ndimage
+
+from .metrics import (
+    a_tau as kloster_a_tau,
+    luminance_to_8state,
+    quartic_purity_m4,
+    renyi_h2,
+    shannon_h1,
+)
 
 # Standard Unicode Braille (U+2800..U+28FF) bit weights for (row 0..3, col 0..1)
 DOT_BITS: tuple[tuple[int, int], ...] = (
@@ -232,6 +243,13 @@ def perspective_deskew(
     return image.transform((int(ow), int(oh)), Image.Transform.PERSPECTIVE, coeffs, resample=Image.Resampling.BICUBIC)
 
 
+def load_oriented_rgb(image_path: str | Path) -> Image.Image:
+    """Open an image and apply EXIF orientation transpose before converting to RGB."""
+    with Image.open(Path(image_path).expanduser()) as im:
+        oriented = ImageOps.exif_transpose(im)
+        return oriented.convert("RGB")
+
+
 def clean_illumination(
     image: Image.Image,
     *,
@@ -239,13 +257,27 @@ def clean_illumination(
     paper_cutoff: float = 0.925,
     ink_floor: float = 0.36,
     gamma: float = 1.18,
+    fast_bg: bool = True,
 ) -> tuple[np.ndarray, Image.Image, Image.Image]:
     """Divide grayscale image by smooth Gaussian background to erase lamp shadows & isolate ink.
 
     Returns (ink_strength_0_to_1, archival_parchment_img, pure_bw_img).
     """
-    gray = np.asarray(image.convert("L"), dtype=np.float32)
-    bg = ndimage.gaussian_filter(gray, sigma=sigma)
+    gray_im = image.convert("L")
+    gray = np.asarray(gray_im, dtype=np.float32)
+    h, w = gray.shape
+    if fast_bg and max(h, w) >= 1200 and sigma >= 16.0:
+        scale = 4
+        sw = max(32, w // scale)
+        sh = max(32, h // scale)
+        small = np.asarray(gray_im.resize((sw, sh), Image.Resampling.BILINEAR), dtype=np.float32)
+        bg_small = ndimage.gaussian_filter(small, sigma=sigma / float(scale))
+        bg = np.asarray(
+            Image.fromarray(bg_small, mode="F").resize((w, h), Image.Resampling.BICUBIC),
+            dtype=np.float32,
+        )
+    else:
+        bg = ndimage.gaussian_filter(gray, sigma=sigma)
     norm = np.clip(gray / np.maximum(bg, 15.0), 0.0, 1.15)
     ink = np.clip((paper_cutoff - norm) / max(1e-3, paper_cutoff - ink_floor), 0.0, 1.0)
     ink = np.power(ink, gamma)
@@ -294,13 +326,14 @@ def trace_ink_to_svg(
     dst = Path(svg_path).expanduser().resolve()
     dst.parent.mkdir(parents=True, exist_ok=True)
 
-    # Remove tiny isolated dust specks (< 4 px)
+    # Remove tiny isolated dust specks (< 4 px) in O(N) via vectorized bincount
     mask = arr > 0.16
     labeled, n_comp = ndimage.label(mask)
     if n_comp > 0:
-        sizes = ndimage.sum(mask, labeled, range(1, n_comp + 1))
-        keep = sizes >= 4
-        cleaned = np.where(keep[labeled - 1] & mask, arr, 0.0)
+        counts = np.bincount(labeled.ravel())
+        keep = counts >= 4
+        keep[0] = False
+        cleaned = np.where(keep[labeled], arr, 0.0)
     else:
         cleaned = arr
 
@@ -344,7 +377,18 @@ def ink_to_braille_lines(ink_map: np.ndarray, *, cols: int = 72) -> list[str]:
     w_px = cols * 2
     h_px = max(8, (int(round(w_px * (ah / max(1, aw)))) // 4) * 4)
 
-    boosted = ndimage.grey_dilation(arr, size=(3, 3))
+    if max(ah, aw) > 1024:
+        pre_w = min(aw, w_px * 4)
+        pre_h = min(ah, h_px * 4)
+        mid = np.asarray(
+            Image.fromarray((arr * 255.0).clip(0, 255).astype(np.uint8)).resize(
+                (pre_w, pre_h), Image.Resampling.BOX
+            ),
+            dtype=np.float32,
+        ) / 255.0
+        boosted = ndimage.grey_dilation(mid, size=(3, 3))
+    else:
+        boosted = ndimage.grey_dilation(arr, size=(3, 3))
     small = np.asarray(
         Image.fromarray((boosted * 255.0).clip(0, 255).astype(np.uint8)).resize(
             (w_px, h_px), Image.Resampling.BOX
@@ -369,12 +413,152 @@ def ink_to_braille_lines(ink_map: np.ndarray, *, cols: int = 72) -> list[str]:
 
 
 def image_to_braille(image_path: str | Path, *, cols: int = 72, invert: bool = False) -> list[str]:
-    """Convert any PNG/JPG image directly into 2x4 Unicode Braille lines."""
-    with Image.open(Path(image_path).expanduser()) as im:
-        ink, _, _ = clean_illumination(im)
-        if invert:
-            ink = 1.0 - ink
+    """Convert any PNG/JPG image directly into 2x4 Unicode Braille lines (EXIF-oriented)."""
+    im = load_oriented_rgb(image_path)
+    ink, _, _ = clean_illumination(im)
+    if invert:
+        ink = 1.0 - ink
     return ink_to_braille_lines(ink, cols=cols)
+
+
+def _process_single_batch_item(payload: dict[str, Any]) -> dict[str, Any]:
+    """Worker entrypoint for Vishkin CSR parallel batch plate extraction."""
+    t0 = time.perf_counter()
+    idx = int(payload["index"])
+    src = Path(payload["src"])
+    out_dir = Path(payload["out_dir"])
+    out_dir.mkdir(parents=True, exist_ok=True)
+    title = str(payload["title"])
+    subtitle = str(payload["subtitle"])
+    cols = int(payload["cols"])
+    emit_svg = bool(payload["emit_svg"])
+    emit_braille = bool(payload["emit_braille"])
+
+    work = load_oriented_rgb(src)
+    sharp = round(laplacian_sharpness(work), 2)
+    gray_u8 = np.asarray(work.convert("L"), dtype=np.uint8)
+    hist256 = np.bincount(gray_u8.ravel(), minlength=256).astype(np.float64)
+    hist256 /= max(1.0, float(hist256.sum()))
+    dist8_map = luminance_to_8state(hist256)
+    dist8 = np.asarray(list(dist8_map.values()), dtype=np.float64) if isinstance(dist8_map, dict) else np.asarray(dist8_map, dtype=np.float64)
+    a008 = int(kloster_a_tau(dist8, 0.08))
+    h1 = round(float(shannon_h1(dist8)), 4)
+    h2 = round(float(renyi_h2(dist8)), 4)
+    m4 = round(float(quartic_purity_m4(dist8)), 4)
+
+    ink, archival, bw = clean_illumination(work, fast_bg=True)
+    stem = src.stem
+    arch_path = out_dir / f"{stem}_archival.png"
+    bw_path = out_dir / f"{stem}_ink_bw.png"
+    archival.save(arch_path)
+    bw.save(bw_path)
+
+    svg_path: str | None = None
+    if emit_svg:
+        svg_path = str(trace_ink_to_svg(ink, out_dir / f"{stem}.svg", title=title, subtitle=subtitle))
+
+    braille_info: dict[str, str] | None = None
+    if emit_braille:
+        lines = ink_to_braille_lines(ink, cols=cols)
+        braille_info = save_braille_bundle(lines, out_dir, stem, title=title, subtitle=subtitle)
+
+    return {
+        "index": idx,
+        "file": src.name,
+        "size": list(work.size),
+        "pixels": int(work.size[0] * work.size[1]),
+        "sharpness": sharp,
+        "a_tau_008": a008,
+        "h1_bits": h1,
+        "h2_bits": h2,
+        "m4_root": m4,
+        "archival": str(arch_path),
+        "ink_bw": str(bw_path),
+        "svg": svg_path,
+        "braille": braille_info,
+        "elapsed_sec": round(time.perf_counter() - t0, 3),
+    }
+
+
+def process_plate_batch(
+    images: Sequence[str | Path],
+    out_dir: str | Path,
+    *,
+    title_prefix: str = "FIELDGLASS BATCH",
+    cols: int = 64,
+    workers: int | None = None,
+    emit_svg: bool = True,
+    emit_braille: bool = True,
+) -> dict[str, Any]:
+    """Process a batch of photos using Vishkin CSR pixel-work estimation & heaviest-first priority.
+
+    Pre-reads header dimensions (zero pixel decode) to form a CSR work estimate vector,
+    sorts heaviest pages first (Sec. 5.9.4 skewed-degree hazard mitigation), executes across
+    a ProcessPoolExecutor (collapsing to serial when workers == 1 or N == 1), and emits
+    a deterministically ordered batch_manifest.json.
+    """
+    t0 = time.perf_counter()
+    root = Path(out_dir).expanduser().resolve()
+    root.mkdir(parents=True, exist_ok=True)
+    paths = [Path(p).expanduser().resolve() for p in images]
+    if not paths:
+        raise ValueError("process_plate_batch requires at least one image path")
+
+    # CSR-style work estimation (header pixel counts before spawning workers)
+    jobs: list[tuple[int, dict[str, Any]]] = []
+    csr_work_prefix = [0]
+    for idx, src in enumerate(paths, 1):
+        with Image.open(src) as im:
+            w, h = im.size
+        pix = int(w * h)
+        csr_work_prefix.append(csr_work_prefix[-1] + pix)
+        sub_out = root / f"page_{idx:02d}_{src.stem}"
+        jobs.append(
+            (
+                pix,
+                {
+                    "index": idx,
+                    "src": str(src),
+                    "out_dir": str(sub_out),
+                    "title": f"{title_prefix} {idx:02d}",
+                    "subtitle": src.name,
+                    "cols": int(cols),
+                    "emit_svg": bool(emit_svg),
+                    "emit_braille": bool(emit_braille),
+                },
+            )
+        )
+
+    # Skewed-degree heaviest-first priority schedule (Vishkin Ch. 5 Sec. 5.9.4)
+    prioritized = [job for _, job in sorted(jobs, key=lambda pair: (-pair[0], pair[1]["index"]))]
+    n_workers = max(1, int(workers)) if workers is not None else min(len(prioritized), max(1, os.cpu_count() or 4))
+    n_workers = min(n_workers, len(prioritized))
+
+    results: list[dict[str, Any]] = []
+    if n_workers <= 1:
+        for job in prioritized:
+            results.append(_process_single_batch_item(job))
+    else:
+        with ProcessPoolExecutor(max_workers=n_workers) as pool:
+            futs = [pool.submit(_process_single_batch_item, job) for job in prioritized]
+            for fut in as_completed(futs):
+                results.append(fut.result())
+
+    # Deterministic scatter back into original input order
+    results.sort(key=lambda r: int(r["index"]))
+    wall_sec = round(time.perf_counter() - t0, 3)
+    manifest = {
+        "count": len(results),
+        "workers": n_workers,
+        "schedule_policy": "vishkin_csr_heaviest_first",
+        "csr_pixel_prefix": csr_work_prefix,
+        "wall_sec": wall_sec,
+        "items": results,
+    }
+    manifest_path = root / "batch_manifest.json"
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    manifest["manifest_path"] = str(manifest_path)
+    return manifest
 
 
 def render_braille_preview_png(

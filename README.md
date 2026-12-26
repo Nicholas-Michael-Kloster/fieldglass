@@ -136,9 +136,12 @@ pip install -e .
 # 1. Auto-extract the sharpest 4K frame from a video window (Laplacian focus score)
 fieldglass frame my_clip.mp4 -o plate.png --start 14.5 --duration 2.0 --fps 12
 
-# 2. Perspective-deskew + erase lamp shadows + trace SVG + build 2x4 Unicode Braille
+# 2. Perspective-deskew + EXIF auto-orient + erase lamp shadows + trace SVG + build 2x4 Unicode Braille
 fieldglass plate plate.png -o out/ --title "FIG. 30 · SPIRANTHES ELATA" \
   --corners 0.392,0.178,0.978,0.130,0.996,0.722,0.308,0.698
+
+# 2b. Process an entire directory of phone photos in parallel (Vishkin CSR heaviest-first scheduling)
+fieldglass batch ./captures/ -o out_batch/ --title "SPECIMEN BATCH" --cols 64 [--workers 8] [--no-svg]
 
 # 3. Print any photo straight to your terminal as 2x4 Unicode Braille
 fieldglass braille plate.png --cols 64
